@@ -1,0 +1,1957 @@
+{
+  "names_status": "87 of 125 named: 18 from the profile sheet, 19 from costume profiles, 50 from single scenario speaker names. 38 keep their ID (no name, or a model shared by several roles).",
+  "characters": [
+    {
+      "id": "CH10001",
+      "name": "Tanaka Erin",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10001\")",
+      "spine_sets": 4,
+      "models": 2,
+      "profile": {
+        "class": {
+          "kr": "불명",
+          "jp": "不明",
+          "en": "Unknown",
+          "zht": "不詳"
+        },
+        "birthday": {
+          "kr": "11월 1일",
+          "jp": "11月1日",
+          "en": "November 1",
+          "zht": "11月1日"
+        },
+        "height": {
+          "kr": "153cm",
+          "jp": "153cm",
+          "en": "153 cm",
+          "zht": "153公分"
+        },
+        "cv": {
+          "kr": "CV. Nanami Hinami",
+          "jp": "CV：七海日南",
+          "en": "Voice: Nanami Hinami",
+          "zht": "CV. Nanami Hinami"
+        }
+      },
+      "names": {
+        "kr": "타나카 에린",
+        "jp": "田中えりん",
+        "en": "Tanaka Erin",
+        "zht": "田中繪琳"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10002",
+      "name": "Anna M. Battenberg",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10002\")",
+      "spine_sets": 4,
+      "models": 2,
+      "profile": {
+        "class": {
+          "kr": "앰버나이트",
+          "jp": "アンバーナイト",
+          "en": "Amber Knight",
+          "zht": "琥珀騎士"
+        },
+        "birthday": {
+          "kr": "11월 22일",
+          "jp": "11月22日",
+          "en": "November 22",
+          "zht": "11月22日"
+        },
+        "height": {
+          "kr": "155cm",
+          "jp": "155cm",
+          "en": "155 cm",
+          "zht": "155公分"
+        },
+        "cv": {
+          "kr": "CV. Takahashi Minami",
+          "jp": "CV：髙橋ミナミ",
+          "en": "Voice: Takahashi Minami",
+          "zht": "CV. Takahashi Minami"
+        }
+      },
+      "names": {
+        "kr": "안나 M. 바텐베르크",
+        "jp": "アンナ・M・バッテンベルク",
+        "en": "Anna M. Battenberg",
+        "zht": "安娜·M·巴藤貝格"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10003",
+      "name": "Kujo Yuria",
+      "name_source": "Table.dat: Character_Costume.xml costume 1000301 -> costume profile \"fullname\"",
+      "spine_sets": 3,
+      "models": 1,
+      "names": {
+        "kr": "쿠죠 유리아",
+        "jp": "九条 由理亜",
+        "en": "Kujo Yuria",
+        "zht": "九條 由理亞"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH10004",
+      "name": "Enryu Koyomi",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10004\")",
+      "spine_sets": 4,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "화마녀(和魔女)",
+          "jp": "和魔女",
+          "en": "Wa Witch",
+          "zht": "和魔女"
+        },
+        "birthday": {
+          "kr": "4월 30일",
+          "jp": "4月30日",
+          "en": "April 30",
+          "zht": "4月30日"
+        },
+        "height": {
+          "kr": "161cm",
+          "jp": "161cm",
+          "en": "161 cm",
+          "zht": "161公分"
+        },
+        "cv": {
+          "kr": "CV. Hitomi Saya",
+          "jp": "CV：仁見紗綾",
+          "en": "Voice: Hitomi Saya",
+          "zht": "CV. Hitomi Saya"
+        }
+      },
+      "names": {
+        "kr": "엔류 코요미",
+        "jp": "淹留煌夜美",
+        "en": "Enryu Koyomi",
+        "zht": "淹留煌夜美"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10005",
+      "name": "Kagamihara Haru",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10005\")",
+      "spine_sets": 5,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "마이나데스",
+          "jp": "マイナデス",
+          "en": "Maenades",
+          "zht": "邁那德斯"
+        },
+        "birthday": {
+          "kr": "10월 11일",
+          "jp": "10月11日",
+          "en": "October 11",
+          "zht": "10月11日"
+        },
+        "height": {
+          "kr": "158cm",
+          "jp": "158cm",
+          "en": "158 cm",
+          "zht": "158公分"
+        },
+        "cv": {
+          "kr": "CV. Iwami Manaka",
+          "jp": "CV：石見舞菜香",
+          "en": "Voice: Iwami Manaka",
+          "zht": "CV. Iwami Manaka"
+        }
+      },
+      "names": {
+        "kr": "카가미하라 하루",
+        "jp": "鏡原はる",
+        "en": "Kagamihara Haru",
+        "zht": "鏡原春"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10006",
+      "name": "Fujiwara Riria",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10006\")",
+      "spine_sets": 4,
+      "models": 2,
+      "profile": {
+        "class": {
+          "kr": "고대 무녀",
+          "jp": "古代の巫女",
+          "en": "Ancient Shrine Maiden",
+          "zht": "古代巫女"
+        },
+        "birthday": {
+          "kr": "9월 14일",
+          "jp": "9月14日",
+          "en": "September 14",
+          "zht": "9月14日"
+        },
+        "height": {
+          "kr": "154cm",
+          "jp": "154cm",
+          "en": "154 cm",
+          "zht": "154公分"
+        },
+        "cv": {
+          "kr": "CV. Iryo Aira",
+          "jp": "CV：井料愛良",
+          "en": "Voice: Iryo Aira",
+          "zht": "CV. Iryo Aira"
+        }
+      },
+      "names": {
+        "kr": "후지와라 리리아",
+        "jp": "藤晴璃々愛",
+        "en": "Fujiwara Riria",
+        "zht": "藤晴璃璃愛"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10007",
+      "name": "Akitsu Akina",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10007\")",
+      "spine_sets": 5,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "파이로케미스트",
+          "jp": "パイロケミスト",
+          "en": "Pyrochemist",
+          "zht": "火焰煉金術師"
+        },
+        "birthday": {
+          "kr": "9월 22일",
+          "jp": "9月22日",
+          "en": "September 22",
+          "zht": "9月22日"
+        },
+        "height": {
+          "kr": "155cm",
+          "jp": "155cm",
+          "en": "155 cm",
+          "zht": "155公分"
+        },
+        "cv": {
+          "kr": "CV. Mineda Mayu",
+          "jp": "CV：峯田茉優",
+          "en": "Voice: Mineda Mayu",
+          "zht": "CV. Mineda Mayu"
+        }
+      },
+      "names": {
+        "kr": "아키츠 아키나",
+        "jp": "秋津明菜",
+        "en": "Akitsu Akina",
+        "zht": "秋津明菜"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10008",
+      "name": "Asakura Mai",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10008\")",
+      "spine_sets": 5,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "아틀레트리아",
+          "jp": "アスレートリア",
+          "en": "Atletria",
+          "zht": "阿特雷特利亞"
+        },
+        "birthday": {
+          "kr": "3월 30일",
+          "jp": "3月30日",
+          "en": "March 30",
+          "zht": "3月30日"
+        },
+        "height": {
+          "kr": "160cm",
+          "jp": "160cm",
+          "en": "160 cm",
+          "zht": "160公分"
+        },
+        "cv": {
+          "kr": "CV. Yuikawa Asaki",
+          "jp": "CV：結川あさき",
+          "en": "Voice: Yuikawa Asaki",
+          "zht": "CV. Yuikawa Asaki"
+        }
+      },
+      "names": {
+        "kr": "아사쿠라 마이",
+        "jp": "朝倉真衣",
+        "en": "Asakura Mai",
+        "zht": "朝倉真衣"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10009",
+      "name": "Luise",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH10009_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "루이제",
+        "jp": "ルイーゼ",
+        "en": "Luise",
+        "zht": "露伊潔"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH10010",
+      "name": "Yuzuki",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH10010_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "유즈키",
+        "jp": "結月",
+        "en": "Yuzuki",
+        "zht": "結月"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH10011",
+      "name": "Mitsukoe Runa",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10011\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "건슬링어",
+          "jp": "ガンスリンガー",
+          "en": "Gunslinger",
+          "zht": "槍鬥士"
+        },
+        "birthday": {
+          "kr": "12월 28일",
+          "jp": "12月28日",
+          "en": "December 28",
+          "zht": "12月28日"
+        },
+        "height": {
+          "kr": "150cm",
+          "jp": "150cm",
+          "en": "150 cm",
+          "zht": "150公分"
+        },
+        "cv": {
+          "kr": "CV. Yamada Misuzu",
+          "jp": "CV：山田美鈴",
+          "en": "Voice: Yamada Misuzu",
+          "zht": "CV. Yamada Misuzu"
+        }
+      },
+      "names": {
+        "kr": "미츠코에 루나",
+        "jp": "三声瑠奈",
+        "en": "Mitsukoe Runa",
+        "zht": "三聲瑠奈"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10012",
+      "name": "Keikou Mayoi",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10012\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "쥬얼시커",
+          "jp": "ジュエルシーカー",
+          "en": "Jewel Seeker",
+          "zht": "珠寶獵人"
+        },
+        "birthday": {
+          "kr": "10월 24일",
+          "jp": "10月24日",
+          "en": "October 24",
+          "zht": "10月24日"
+        },
+        "height": {
+          "kr": "154cm",
+          "jp": "154cm",
+          "en": "154 cm",
+          "zht": "154公分"
+        },
+        "cv": {
+          "kr": "CV. Omori Nichika",
+          "jp": "CV：大森日雅",
+          "en": "Voice: Omori Nichika",
+          "zht": "CV. Omori Nichika"
+        }
+      },
+      "names": {
+        "kr": "케이코우 마요이",
+        "jp": "軽光真宵",
+        "en": "Keikou Mayoi",
+        "zht": "輕光真宵"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10013",
+      "name": "Shiranui Ren",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10013\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "커스드 블레이드",
+          "jp": "カースドブレイド",
+          "en": "Cursed Blade",
+          "zht": "詛咒之刃"
+        },
+        "birthday": {
+          "kr": "5월 14일",
+          "jp": "5月14日",
+          "en": "May 14",
+          "zht": "5月14日"
+        },
+        "height": {
+          "kr": "170cm",
+          "jp": "170cm",
+          "en": "170 cm",
+          "zht": "170公分"
+        },
+        "cv": {
+          "kr": "CV. Kurosaki Shiori",
+          "jp": "CV：黒崎しおり",
+          "en": "Voice: Kurosaki Shiori",
+          "zht": "CV. Kurosaki Shiori"
+        }
+      },
+      "names": {
+        "kr": "시라누이 렌",
+        "jp": "不知火恋",
+        "en": "Shiranui Ren",
+        "zht": "不知火戀"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10014",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 0,
+      "models": 0
+    },
+    {
+      "id": "CH10015",
+      "name": "Sigrid Ulvhern",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10015\")",
+      "spine_sets": 4,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "바이킹",
+          "jp": "バイキング",
+          "en": "Viking",
+          "zht": "維京戰士"
+        },
+        "birthday": {
+          "kr": "2월 5일",
+          "jp": "2月5日",
+          "en": "February 5",
+          "zht": "2月5日"
+        },
+        "height": {
+          "kr": "147cm",
+          "jp": "147cm",
+          "en": "147 cm",
+          "zht": "147公分"
+        },
+        "cv": {
+          "kr": "CV. Abe Natsuko",
+          "jp": "CV：阿部菜摘子",
+          "en": "Voice: Abe Natsuko",
+          "zht": "CV. Abe Natsuko"
+        }
+      },
+      "names": {
+        "kr": "시그리드 울브헤른",
+        "jp": "シグリッド・ウルブヘルン",
+        "en": "Sigrid Ulvhern",
+        "zht": "西格莉德·烏爾夫赫倫"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10017",
+      "name": "Miu",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH10017_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "미우",
+        "jp": "美羽",
+        "en": "Miu",
+        "zht": "美羽"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH10018",
+      "name": "Doll",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10018\")",
+      "spine_sets": 3,
+      "models": 4,
+      "profile": {
+        "class": {
+          "kr": "수호자",
+          "jp": "守護者",
+          "en": "Guardian",
+          "zht": "守護者"
+        },
+        "birthday": {
+          "kr": "생일 불명",
+          "jp": "誕生日不明",
+          "en": "Birthday unknown",
+          "zht": "生日不詳"
+        },
+        "height": {
+          "kr": "147cm",
+          "jp": "147cm",
+          "en": "147 cm",
+          "zht": "147公分"
+        },
+        "cv": {
+          "kr": "CV. Haruka Shiraishi",
+          "jp": "CV：白石晴香",
+          "en": "Voice: Haruka Shiraishi",
+          "zht": "CV. Haruka Shiraishi"
+        }
+      },
+      "names": {
+        "kr": "인형",
+        "jp": "人形",
+        "en": "Doll",
+        "zht": "玩偶"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10019",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 0,
+      "models": 0
+    },
+    {
+      "id": "CH10020",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 0,
+      "models": 0
+    },
+    {
+      "id": "CH10021",
+      "name": "Nowatari Shion",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10021\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "염동력자",
+          "jp": "サイコキネシスト",
+          "en": "Psychokinetic",
+          "zht": "念力師"
+        },
+        "birthday": {
+          "kr": "10월 17일",
+          "jp": "10月17日",
+          "en": "October 17",
+          "zht": "10月17日"
+        },
+        "height": {
+          "kr": "153cm",
+          "jp": "153cm",
+          "en": "153 cm",
+          "zht": "153公分"
+        },
+        "cv": {
+          "kr": "CV. Yoshitake Chihaya",
+          "jp": "CV：吉武千颯",
+          "en": "Voice: Yoshitake Chihaya",
+          "zht": "CV. Yoshitake Chihaya"
+        }
+      },
+      "names": {
+        "kr": "노와타리 시온",
+        "jp": "野渡紫苑",
+        "en": "Nowatari Shion",
+        "zht": "野渡紫苑"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10022",
+      "name": "Nagatani Kanon",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10022\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "춤추는 무녀(舞巫女)",
+          "jp": "舞巫女",
+          "en": "Dancing Shrine Maiden",
+          "zht": "跳舞的巫女"
+        },
+        "birthday": {
+          "kr": "03월 13일",
+          "jp": "3月13日",
+          "en": "March 13",
+          "zht": "03月13日"
+        },
+        "height": {
+          "kr": "151cm",
+          "jp": "151cm",
+          "en": "151 cm",
+          "zht": "151公分"
+        },
+        "cv": {
+          "kr": "CV. Morohoshi Sumire",
+          "jp": "CV：諸星すみれ",
+          "en": "Voice: Morohoshi Sumire",
+          "zht": "CV. Morohoshi Sumire"
+        }
+      },
+      "names": {
+        "kr": "나가타니 카논",
+        "jp": "永谷香音",
+        "en": "Nagatani Kanon",
+        "zht": "永谷香音"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10023",
+      "name": "Vita Neri",
+      "name_source": "Table.dat: Character_Costume.xml costume 1002301 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "비타 네리",
+        "jp": "ビタ・ネリ",
+        "en": "Vita Neri",
+        "zht": "維塔·內莉"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH10024",
+      "name": "Miyabi",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH10024_STI",
+      "spine_sets": 0,
+      "models": 0,
+      "names": {
+        "kr": "미야비",
+        "jp": "雅",
+        "en": "Miyabi",
+        "zht": "雅"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH10025",
+      "name": "Takarabe Chikage",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10025\")",
+      "spine_sets": 4,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "위상술사",
+          "jp": "位相術師",
+          "en": "Topologist",
+          "zht": "相位術師"
+        },
+        "birthday": {
+          "kr": "07월 01일",
+          "jp": "7月1日",
+          "en": "July 1",
+          "zht": "07月01日"
+        },
+        "height": {
+          "kr": "172cm",
+          "jp": "172cm",
+          "en": "172 cm",
+          "zht": "172公分"
+        },
+        "cv": {
+          "kr": "CV. Kawaguchi Sakura",
+          "jp": "CV：川口桜",
+          "en": "Voice: Kawaguchi Sakura",
+          "zht": "CV. Kawaguchi Sakura"
+        }
+      },
+      "names": {
+        "kr": "타카라베 치카게",
+        "jp": "財部千景",
+        "en": "Takarabe Chikage",
+        "zht": "財部千景"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10026",
+      "name": "Haibara Nono",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10026\")",
+      "spine_sets": 5,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "테우르기스트",
+          "jp": "テウルギスト",
+          "en": "Theurgist",
+          "zht": "神術師"
+        },
+        "birthday": {
+          "kr": "12월 31일",
+          "jp": "12月31日",
+          "en": "December 31",
+          "zht": "12月31日"
+        },
+        "height": {
+          "kr": "161cm",
+          "jp": "161cm",
+          "en": "161 cm",
+          "zht": "161公分"
+        },
+        "cv": {
+          "kr": "CV. Miyazaki Hiyori",
+          "jp": "CV：宮崎ヒヨリ",
+          "en": "Voice: Miyazaki Hiyori",
+          "zht": "CV. Miyazaki Hiyori"
+        }
+      },
+      "names": {
+        "kr": "하이바라 노노",
+        "jp": "灰原望乃",
+        "en": "Haibara Nono",
+        "zht": "灰原望乃"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10027",
+      "name": "Hanamori Moa",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10027\")",
+      "spine_sets": 4,
+      "models": 2,
+      "profile": {
+        "class": {
+          "kr": "나이트워쳐",
+          "jp": "ナイトウォッチャー",
+          "en": "Nightwatcher",
+          "zht": "夜巡者"
+        },
+        "birthday": {
+          "kr": "2월 27일",
+          "jp": "2月27日",
+          "en": "February 27",
+          "zht": "2月27日"
+        },
+        "height": {
+          "kr": "169cm",
+          "jp": "169cm",
+          "en": "169 cm",
+          "zht": "169公分"
+        },
+        "cv": {
+          "kr": "CV. Amami Yurina",
+          "jp": "CV：天海由梨奈",
+          "en": "Voice: Amami Yurina",
+          "zht": "CV. Amami Yurina"
+        }
+      },
+      "names": {
+        "kr": "하나모리 모아",
+        "jp": "花盛百杏",
+        "en": "Hanamori Moa",
+        "zht": "花盛百杏"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH10028",
+      "name": "Yuu",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH10028_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "유우",
+        "jp": "侑",
+        "en": "Yuu",
+        "zht": "侑"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH10034",
+      "name": "Natsume Souka",
+      "name_source": "Localize_CharacterProfile.xml, key xxh64(\"localize_characterprofile_fullname_10034\")",
+      "spine_sets": 3,
+      "models": 1,
+      "profile": {
+        "class": {
+          "kr": "미스디렉터",
+          "jp": "ミスディレクター",
+          "en": "Misdirector",
+          "zht": "干擾者"
+        },
+        "birthday": {
+          "kr": "2월 9일",
+          "jp": "2月9日",
+          "en": "February 9",
+          "zht": "2月9日"
+        },
+        "height": {
+          "kr": "155cm",
+          "jp": "155cm",
+          "en": "155 cm",
+          "zht": "155公分"
+        },
+        "cv": {
+          "kr": "CV. Inagaki Konomi",
+          "jp": "CV：稲垣好",
+          "en": "Voice: Inagaki Konomi",
+          "zht": "CV. Inagaki Konomi"
+        }
+      },
+      "names": {
+        "kr": "나츠메 소우카",
+        "jp": "夏目漱花",
+        "en": "Natsume Souka",
+        "zht": "夏目漱花"
+      },
+      "name_kind": "profile"
+    },
+    {
+      "id": "CH40001",
+      "name": "Land Spirit",
+      "name_source": "Table.dat: Character_Costume.xml costume 400010101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "토지 정령",
+        "jp": "土地の精霊",
+        "en": "Land Spirit",
+        "zht": "土地精靈"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40002",
+      "name": "Mannequin A",
+      "name_source": "Table.dat: Character_Costume.xml costume 400020101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 2,
+      "names": {
+        "kr": "마네킹 A",
+        "jp": "マネキン A",
+        "en": "Mannequin A",
+        "zht": "人體模型A"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40003",
+      "name": "Mannequin",
+      "name_source": "Table.dat: Character_Costume.xml costume 400030101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "마네킹",
+        "jp": "マネキン",
+        "en": "Mannequin",
+        "zht": "人體模型"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40004",
+      "name": "Twisted Mannequin",
+      "name_source": "Table.dat: Character_Costume.xml costume 400040101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "뒤틀린 마네킹",
+        "jp": "のたうつマネキン",
+        "en": "Twisted Mannequin",
+        "zht": "扭曲人體模型"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40005",
+      "name": "Corrupted Mannequin",
+      "name_source": "Table.dat: Character_Costume.xml costume 400050101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "오염된 마네킹",
+        "jp": "汚染されたマネキン",
+        "en": "Corrupted Mannequin",
+        "zht": "汙染人體模型"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40008",
+      "name": "Fireman",
+      "name_source": "Table.dat: Character_Costume.xml costume 400080101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "파이어맨",
+        "jp": "ファイヤーマン",
+        "en": "Fireman",
+        "zht": "火焰人"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40009",
+      "name": "Astaroth",
+      "name_source": "Table.dat: Character_Costume.xml costume 400090101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "아스타로트",
+        "jp": "アスタロト",
+        "en": "Astaroth",
+        "zht": "亞斯塔祿"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40010",
+      "name": "Savage Color Gang",
+      "name_source": "Table.dat: Character_Costume.xml costume 400100101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "난폭한 카이쥬 컬러갱",
+        "jp": "荒々しいカラーギャング",
+        "en": "Savage Color Gang",
+        "zht": "兇暴彩色幫"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40011",
+      "name": "Cynical Color Gang",
+      "name_source": "Table.dat: Character_Costume.xml costume 400110101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "시니컬한 카이쥬 컬러갱",
+        "jp": "シニカルなカラーギャング",
+        "en": "Cynical Color Gang",
+        "zht": "玩世不恭彩色幫"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40012",
+      "name": "Pessimistic Color Gang",
+      "name_source": "Table.dat: Character_Costume.xml costume 400120101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "염세적인 카이쥬 컬러갱",
+        "jp": "厭世的なカラーギャング",
+        "en": "Pessimistic Color Gang",
+        "zht": "厭世彩色幫"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40013",
+      "name": "Dangerous Color Gang",
+      "name_source": "Table.dat: Character_Costume.xml costume 400130101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "위험한 카이쥬 컬러갱",
+        "jp": "危険なカラーギャング",
+        "en": "Dangerous Color Gang",
+        "zht": "危險彩色幫"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40015",
+      "name": "Death Mask",
+      "name_source": "Table.dat: Character_Costume.xml costume 400150101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 2,
+      "names": {
+        "kr": "데스마스크",
+        "jp": "デスマスク",
+        "en": "Death Mask",
+        "zht": "死亡面具"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40016",
+      "name": "Ashen Dawn Combatant",
+      "name_source": "Table.dat: Character_Costume.xml costume 400160101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "잿빛여명회 전투원",
+        "jp": "灰の夜明け団 戦闘員",
+        "en": "Ashen Dawn Combatant",
+        "zht": "灰燼黎明會戰鬥員"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40017",
+      "name": "Kuroyaro",
+      "name_source": "Table.dat: Character_Costume.xml costume 400170101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "쿠로야로",
+        "jp": "クロヤロ",
+        "en": "Kuroyaro",
+        "zht": "黑鎧士"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40018",
+      "name": "Giant Land Spirit",
+      "name_source": "Table.dat: Character_Costume.xml costume 400180101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "거대한 토지 정령",
+        "jp": "巨大な土地の精霊",
+        "en": "Giant Land Spirit",
+        "zht": "巨大土地精靈"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40019",
+      "name": "Living Armor",
+      "name_source": "Table.dat: Character_Costume.xml costume 400190101 -> costume profile \"fullname\"",
+      "spine_sets": 1,
+      "models": 1,
+      "names": {
+        "kr": "리빙 아머",
+        "jp": "リビングアーマー",
+        "en": "Living Armor",
+        "zht": "活鎧甲"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH40025",
+      "name": "Exploding Catacomb Wraith",
+      "name_source": "Table.dat: Character_Costume.xml costume 400250101 -> costume profile \"fullname\"",
+      "spine_sets": 0,
+      "models": 1,
+      "names": {
+        "kr": "폭발하는 카타콤의 망령",
+        "jp": "爆発するカタコムの亡霊",
+        "en": "Exploding Catacomb Wraith",
+        "zht": "爆炸的地下墓穴亡靈"
+      },
+      "name_kind": "costume"
+    },
+    {
+      "id": "CH80001",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80002",
+      "name": "Commissioner",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80002_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "청장",
+        "jp": "長官",
+        "en": "Commissioner",
+        "zht": "廳長"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80003",
+      "name": "Commissioner",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80003_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "청장",
+        "jp": "長官",
+        "en": "Commissioner",
+        "zht": "廳長"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80004",
+      "name": "Death Mask",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80004_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "데스마스크",
+        "jp": "デスマスク",
+        "en": "Death Mask",
+        "zht": "死亡面具"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80005",
+      "name": "Death Mask",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80005_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "데스마스크",
+        "jp": "デスマスク",
+        "en": "Death Mask",
+        "zht": "死亡面具"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80006",
+      "name": "Administrator",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80006_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "관리관",
+        "jp": "管理官",
+        "en": "Administrator",
+        "zht": "管理官"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80007",
+      "name": "Director",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80007_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "국장",
+        "jp": "局長",
+        "en": "Director",
+        "zht": "局長"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80008",
+      "name": "Clerk",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80008_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "사무계",
+        "jp": "事務係",
+        "en": "Clerk",
+        "zht": "事務系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80009",
+      "name": "Maintenance",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80009_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "정비계",
+        "jp": "整備係",
+        "en": "Maintenance",
+        "zht": "整備系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80010",
+      "name": "General Affairs",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80010_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "잡무계",
+        "jp": "雑務係",
+        "en": "General Affairs",
+        "zht": "雜務系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80011",
+      "name": "Polystyrene",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80011_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "폴리스티렌",
+        "jp": "ポリスチレン",
+        "en": "Polystyrene",
+        "zht": "保麗龍"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80012",
+      "name": "Smoker",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80012_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "스모커",
+        "jp": "スモーカー",
+        "en": "Smoker",
+        "zht": "吸菸者"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80013",
+      "name": "Smoker",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80013_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "스모커",
+        "jp": "スモーカー",
+        "en": "Smoker",
+        "zht": "吸菸者"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80014",
+      "name": "Brutalis",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80014_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "브루탈리스",
+        "jp": "ブルータリス",
+        "en": "Brutalis",
+        "zht": "布魯塔利斯"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80015",
+      "name": "Signalman",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80015_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "신호수",
+        "jp": "旗振り",
+        "en": "Signalman",
+        "zht": "旗手"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80016",
+      "name": "Signalman",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80016_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "신호수",
+        "jp": "旗振り",
+        "en": "Signalman",
+        "zht": "旗手"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80017",
+      "name": "Horn",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80017_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "호른",
+        "jp": "ホルン",
+        "en": "Horn",
+        "zht": "號角"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80019",
+      "name": "Doll",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80019_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "인형",
+        "jp": "人形",
+        "en": "Doll",
+        "zht": "玩偶"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80020",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80021",
+      "name": "Rika",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80021_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "리카",
+        "jp": "りか",
+        "en": "Rika",
+        "zht": "里香"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80022",
+      "name": "Suzune",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80022_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "스즈네",
+        "jp": "鈴音",
+        "en": "Suzune",
+        "zht": "鈴音"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80023",
+      "name": "Mannequin",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80023_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "마네킹",
+        "jp": "マネキン",
+        "en": "Mannequin",
+        "zht": "人體模型"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80024",
+      "name": "Mannequin",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80024_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "마네킹",
+        "jp": "マネキン",
+        "en": "Mannequin",
+        "zht": "人體模型"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80025",
+      "name": "Signalman",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80025_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "신호수",
+        "jp": "旗振り",
+        "en": "Signalman",
+        "zht": "旗手"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80026",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80027",
+      "name": "Death Mask",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80027_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "데스마스크",
+        "jp": "デスマスク",
+        "en": "Death Mask",
+        "zht": "死亡面具"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80028",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80029",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 5,
+      "models": 0
+    },
+    {
+      "id": "CH80030",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80031",
+      "name": "Doll",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80031_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "인형",
+        "jp": "人形",
+        "en": "Doll",
+        "zht": "玩偶"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80033",
+      "name": "Capybara Director",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80033_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "카피바라 국장",
+        "jp": "カピバラ局長",
+        "en": "Capybara Director",
+        "zht": "水豚局長"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80034",
+      "name": "Sharivan",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80034_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "시르반",
+        "jp": "シルバーン",
+        "en": "Sharivan",
+        "zht": "希爾班"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80035",
+      "name": "Sharivan",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80035_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "시르반",
+        "jp": "シルバーン",
+        "en": "Sharivan",
+        "zht": "希爾班"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80036",
+      "name": "Fireman",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80036_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "파이어맨",
+        "jp": "ファイヤーマン",
+        "en": "Fireman",
+        "zht": "火焰人"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80037",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80038",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80039",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80040",
+      "name": "Color Gang D",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80040_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "컬러갱 D",
+        "jp": "カラーギャング D",
+        "en": "Color Gang D",
+        "zht": "彩色幫D"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80041",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80042",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80043",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80046",
+      "name": "Supply Manager",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80046_STI",
+      "spine_sets": 2,
+      "models": 0,
+      "names": {
+        "kr": "보급계",
+        "jp": "補給係",
+        "en": "Supply Manager",
+        "zht": "補給系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80047",
+      "name": "Technical Manager",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80047_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "기술계",
+        "jp": "技術係",
+        "en": "Technical Manager",
+        "zht": "技術系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80052",
+      "name": "Shop Clerk",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80052_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "상점 점원",
+        "jp": "店員",
+        "en": "Shop Clerk",
+        "zht": "商店店員"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80054",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80055",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80056",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80058",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80059",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80060",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80062",
+      "name": "Police",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80062_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "경찰",
+        "jp": "警察",
+        "en": "Police",
+        "zht": "警察"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80063",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80064",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80066",
+      "name": "Young Child A",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80066_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "어린아이 A",
+        "jp": "子供 A",
+        "en": "Young Child A",
+        "zht": "小孩子A"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80067",
+      "name": "Young Child B",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80067_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "어린아이 B",
+        "jp": "子供 B",
+        "en": "Young Child B",
+        "zht": "小孩子B"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80068",
+      "name": "Analyst",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80068_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "분석계",
+        "jp": "分析係",
+        "en": "Analyst",
+        "zht": "分析系"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80069",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80070",
+      "name": "Ramen Shop Owner",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80070_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "라멘집 주인",
+        "jp": "ラーメン屋の店主",
+        "en": "Ramen Shop Owner",
+        "zht": "拉麵店老闆"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80071",
+      "name": "Greengrocer Granny",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80071_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "청과상 할머니",
+        "jp": "",
+        "en": "Greengrocer Granny",
+        "zht": "蔬果商老奶奶"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80072",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80073",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80074",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80075",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80076",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80077",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80080",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80081",
+      "name": "Elderly Woman",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80081_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "할머니",
+        "jp": "おばあさん",
+        "en": "Elderly Woman",
+        "zht": "老奶奶"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80084",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80085",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80086",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80087",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80090",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80091",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80092",
+      "name": null,
+      "name_source": null,
+      "spine_sets": 1,
+      "models": 0
+    },
+    {
+      "id": "CH80093",
+      "name": "Elementary Schooler A",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80093_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "초등학생 A",
+        "jp": "小学生 A",
+        "en": "Elementary Schooler A",
+        "zht": "國小生A"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80099",
+      "name": "Haru's Friend A",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80099_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "하루의 친구 A",
+        "jp": "はるの友達 A",
+        "en": "Haru's Friend A",
+        "zht": "春的朋友A"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80100",
+      "name": "Haru's Friend B",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80100_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "하루의 친구 B",
+        "jp": "はるの友達 B",
+        "en": "Haru's Friend B",
+        "zht": "春的朋友B"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80104",
+      "name": "Risara Student C",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80104_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "리사라 학생 C",
+        "jp": "リサラ学園の学生 C",
+        "en": "Risara Student C",
+        "zht": "莉莎拉學生C"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80105",
+      "name": "Risara Student A",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80105_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "리사라 학생 A",
+        "jp": "リサラ学園の学生 A",
+        "en": "Risara Student A",
+        "zht": "莉莎拉學生A"
+      },
+      "name_kind": "speaker"
+    },
+    {
+      "id": "CH80106",
+      "name": "Risara Student B",
+      "name_source": "Table.dat: ScenarioCharacterName.xml, the only speaker name drawn with CH80106_STI",
+      "spine_sets": 1,
+      "models": 0,
+      "names": {
+        "kr": "리사라 학생 B",
+        "jp": "リサラ学園の学生 B",
+        "en": "Risara Student B",
+        "zht": "莉莎拉學生B"
+      },
+      "name_kind": "speaker"
+    }
+  ]
+}

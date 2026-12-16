@@ -1,0 +1,584 @@
+[
+ {
+  "scene": "Al_AbandonedShoppingmall_02_n",
+  "env": "Al_AbandonedShoppingmall",
+  "place": "Abandoned Mall",
+  "variant": "Area 2 · Night",
+  "grounds": [
+   {
+    "ground": 50201,
+    "stages": 1
+   }
+  ],
+  "stages": 1,
+  "battle": true,
+  "bytes": 1770848,
+  "thumb": "viewer/assets/stages/thumbs/Al_AbandonedShoppingmall_02_n.webp"
+ },
+ {
+  "scene": "Al_Backalley_01_d",
+  "env": "Al_Backalley",
+  "place": "Back Alley",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 120101,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1131344,
+  "thumb": "viewer/assets/stages/thumbs/Al_Backalley_01_d.webp"
+ },
+ {
+  "scene": "Al_Backalley_01_n",
+  "env": "Al_Backalley",
+  "place": "Back Alley",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 120102,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1134072,
+  "thumb": "viewer/assets/stages/thumbs/Al_Backalley_01_n.webp"
+ },
+ {
+  "scene": "Al_Backalley_01_s",
+  "env": "Al_Backalley",
+  "place": "Back Alley",
+  "variant": "Sunset",
+  "grounds": [
+   {
+    "ground": 120103,
+    "stages": 1
+   }
+  ],
+  "stages": 1,
+  "battle": true,
+  "bytes": 1132500,
+  "thumb": "viewer/assets/stages/thumbs/Al_Backalley_01_s.webp"
+ },
+ {
+  "scene": "Al_Construction_01_d",
+  "env": "Al_Construction",
+  "place": "Construction Site",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 40101,
+    "stages": 3
+   }
+  ],
+  "stages": 3,
+  "battle": true,
+  "bytes": 1661548,
+  "thumb": "viewer/assets/stages/thumbs/Al_Construction_01_d.webp"
+ },
+ {
+  "scene": "Al_Construction_01_n",
+  "env": "Al_Construction",
+  "place": "Construction Site",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 40102,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1514144,
+  "thumb": "viewer/assets/stages/thumbs/Al_Construction_01_n.webp"
+ },
+ {
+  "scene": "Al_Construction_02",
+  "env": "Al_Construction",
+  "place": "Construction Site",
+  "variant": "Area 2",
+  "grounds": [
+   {
+    "ground": 40201,
+    "stages": 1
+   }
+  ],
+  "stages": 1,
+  "battle": true,
+  "bytes": 623812,
+  "thumb": "viewer/assets/stages/thumbs/Al_Construction_02.webp"
+ },
+ {
+  "scene": "Al_Construction_03",
+  "env": "Al_Construction",
+  "place": "Construction Site",
+  "variant": "Area 3",
+  "grounds": [
+   {
+    "ground": 40301,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1847976,
+  "thumb": "viewer/assets/stages/thumbs/Al_Construction_03.webp"
+ },
+ {
+  "scene": "Al_Heliport_01_d",
+  "env": "Al_Heliport",
+  "place": "Heliport",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 10101,
+    "stages": 0
+   }
+  ],
+  "stages": 0,
+  "battle": true,
+  "bytes": 1570660,
+  "thumb": "viewer/assets/stages/thumbs/Al_Heliport_01_d.webp"
+ },
+ {
+  "scene": "Al_Heliport_01_n",
+  "env": "Al_Heliport",
+  "place": "Heliport",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 10102,
+    "stages": 0
+   }
+  ],
+  "stages": 0,
+  "battle": true,
+  "bytes": 1545712,
+  "thumb": "viewer/assets/stages/thumbs/Al_Heliport_01_n.webp"
+ },
+ {
+  "scene": "Al_Heliport_01_n_destroyed",
+  "env": "Al_Heliport",
+  "place": "Heliport",
+  "variant": "Night · Destroyed",
+  "grounds": [
+   {
+    "ground": 10103,
+    "stages": 1
+   }
+  ],
+  "stages": 1,
+  "battle": true,
+  "bytes": 2262312,
+  "thumb": "viewer/assets/stages/thumbs/Al_Heliport_01_n_destroyed.webp"
+ },
+ {
+  "scene": "Al_KasumigaokaStadium_01_d",
+  "env": "Al_KasumigaokaStadium",
+  "place": "Kasumigaoka Stadium",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 80101,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1569932,
+  "thumb": "viewer/assets/stages/thumbs/Al_KasumigaokaStadium_01_d.webp"
+ },
+ {
+  "scene": "Al_KasumigaokaStadium_01_m",
+  "env": "Al_KasumigaokaStadium",
+  "place": "Kasumigaoka Stadium",
+  "variant": "Evening",
+  "grounds": [
+   {
+    "ground": 80103,
+    "stages": 6
+   }
+  ],
+  "stages": 6,
+  "battle": true,
+  "bytes": 1324132,
+  "thumb": "viewer/assets/stages/thumbs/Al_KasumigaokaStadium_01_m.webp"
+ },
+ {
+  "scene": "Al_KasumigaokaStadium_01_n",
+  "env": "Al_KasumigaokaStadium",
+  "place": "Kasumigaoka Stadium",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 80102,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1322864,
+  "thumb": "viewer/assets/stages/thumbs/Al_KasumigaokaStadium_01_n.webp"
+ },
+ {
+  "scene": "Al_KasumigaokaStadium_01_s",
+  "env": "Al_KasumigaokaStadium",
+  "place": "Kasumigaoka Stadium",
+  "variant": "Sunset",
+  "grounds": [
+   {
+    "ground": 80104,
+    "stages": 0
+   }
+  ],
+  "stages": 0,
+  "battle": true,
+  "bytes": 1398804,
+  "thumb": "viewer/assets/stages/thumbs/Al_KasumigaokaStadium_01_s.webp"
+ },
+ {
+  "scene": "Al_MinatoMiddleSchoolBackyard_01_d",
+  "env": "Al_MinatoMiddleSchool",
+  "place": "Minato Middle School",
+  "variant": "Backyard · Day",
+  "grounds": [
+   {
+    "ground": 210101,
+    "stages": 3
+   }
+  ],
+  "stages": 3,
+  "battle": true,
+  "bytes": 2115040,
+  "thumb": "viewer/assets/stages/thumbs/Al_MinatoMiddleSchoolBackyard_01_d.webp"
+ },
+ {
+  "scene": "Al_MinatoMiddleSchoolBackyard_01_n",
+  "env": "Al_MinatoMiddleSchool",
+  "place": "Minato Middle School",
+  "variant": "Backyard · Night",
+  "grounds": [
+   {
+    "ground": 210102,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 2440560,
+  "thumb": "viewer/assets/stages/thumbs/Al_MinatoMiddleSchoolBackyard_01_n.webp"
+ },
+ {
+  "scene": "Al_MinatoMiddleSchoolPlayground_01_d",
+  "env": "Al_MinatoMiddleSchool",
+  "place": "Minato Middle School",
+  "variant": "Playground · Day",
+  "grounds": [
+   {
+    "ground": 200101,
+    "stages": 0
+   }
+  ],
+  "stages": 0,
+  "battle": true,
+  "bytes": 2479504,
+  "thumb": "viewer/assets/stages/thumbs/Al_MinatoMiddleSchoolPlayground_01_d.webp"
+ },
+ {
+  "scene": "Al_MinatoMiddleSchoolPlayground_01_n",
+  "env": "Al_MinatoMiddleSchool",
+  "place": "Minato Middle School",
+  "variant": "Playground · Night",
+  "grounds": [
+   {
+    "ground": 200102,
+    "stages": 2
+   }
+  ],
+  "stages": 2,
+  "battle": true,
+  "bytes": 2521076,
+  "thumb": "viewer/assets/stages/thumbs/Al_MinatoMiddleSchoolPlayground_01_n.webp"
+ },
+ {
+  "scene": "Al_Minatopool_01_d",
+  "env": "Al_Minatopool",
+  "place": "Minato Pool",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 60101,
+    "stages": 6
+   }
+  ],
+  "stages": 6,
+  "battle": true,
+  "bytes": 1494924,
+  "thumb": "viewer/assets/stages/thumbs/Al_Minatopool_01_d.webp"
+ },
+ {
+  "scene": "Al_Minatopool_01_n",
+  "env": "Al_Minatopool",
+  "place": "Minato Pool",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 60102,
+    "stages": 9
+   }
+  ],
+  "stages": 9,
+  "battle": true,
+  "bytes": 1468572,
+  "thumb": "viewer/assets/stages/thumbs/Al_Minatopool_01_n.webp"
+ },
+ {
+  "scene": "Al_ParkingZoneCathedral_01_d",
+  "env": "Al_ParkingZoneCathedral",
+  "place": "Cathedral Car Park",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 100101,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1680744,
+  "thumb": "viewer/assets/stages/thumbs/Al_ParkingZoneCathedral_01_d.webp"
+ },
+ {
+  "scene": "Al_ParkingZoneCathedral_01_n",
+  "env": "Al_ParkingZoneCathedral",
+  "place": "Cathedral Car Park",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 100102,
+    "stages": 8
+   }
+  ],
+  "stages": 8,
+  "battle": true,
+  "bytes": 1714304,
+  "thumb": "viewer/assets/stages/thumbs/Al_ParkingZoneCathedral_01_n.webp"
+ },
+ {
+  "scene": "Al_ParkingZoneCathedral_01_s",
+  "env": "Al_ParkingZoneCathedral",
+  "place": "Cathedral Car Park",
+  "variant": "Sunset",
+  "grounds": [
+   {
+    "ground": 100103,
+    "stages": 1
+   }
+  ],
+  "stages": 1,
+  "battle": true,
+  "bytes": 1700308,
+  "thumb": "viewer/assets/stages/thumbs/Al_ParkingZoneCathedral_01_s.webp"
+ },
+ {
+  "scene": "Al_Rainbowbridge_01_d",
+  "env": "Al_Rainbowbridge",
+  "place": "Rainbow Bridge",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 30101,
+    "stages": 4
+   }
+  ],
+  "stages": 4,
+  "battle": true,
+  "bytes": 1917684,
+  "thumb": "viewer/assets/stages/thumbs/Al_Rainbowbridge_01_d.webp"
+ },
+ {
+  "scene": "Al_Rainbowbridge_01_n",
+  "env": "Al_Rainbowbridge",
+  "place": "Rainbow Bridge",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 30102,
+    "stages": 3
+   }
+  ],
+  "stages": 3,
+  "battle": true,
+  "bytes": 1896792,
+  "thumb": "viewer/assets/stages/thumbs/Al_Rainbowbridge_01_n.webp"
+ },
+ {
+  "scene": "Al_Rainbowbridge_02_n_Fog",
+  "env": "Al_Rainbowbridge",
+  "place": "Rainbow Bridge",
+  "variant": "Area 2 · Night · Fog",
+  "grounds": [
+   {
+    "ground": 30201,
+    "stages": 30
+   }
+  ],
+  "stages": 30,
+  "battle": true,
+  "bytes": 1592340,
+  "thumb": "viewer/assets/stages/thumbs/Al_Rainbowbridge_02_n_Fog.webp"
+ },
+ {
+  "scene": "Al_Shibapark_01_d",
+  "env": "Al_Shibapark",
+  "place": "Shiba Park",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 20101,
+    "stages": 10
+   }
+  ],
+  "stages": 10,
+  "battle": true,
+  "bytes": 2355996,
+  "thumb": "viewer/assets/stages/thumbs/Al_Shibapark_01_d.webp"
+ },
+ {
+  "scene": "Al_Shibapark_01_n",
+  "env": "Al_Shibapark",
+  "place": "Shiba Park",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 20102,
+    "stages": 7
+   }
+  ],
+  "stages": 7,
+  "battle": true,
+  "bytes": 2338972,
+  "thumb": "viewer/assets/stages/thumbs/Al_Shibapark_01_n.webp"
+ },
+ {
+  "scene": "Al_TrainingRoom_01_a",
+  "env": "Al_TrainingRoom",
+  "place": "Training Room",
+  "variant": "Alert",
+  "grounds": [
+   {
+    "ground": 110103,
+    "stages": 6
+   }
+  ],
+  "stages": 6,
+  "battle": true,
+  "bytes": 1539676,
+  "thumb": "viewer/assets/stages/thumbs/Al_TrainingRoom_01_a.webp"
+ },
+ {
+  "scene": "Al_TrainingRoom_01_d",
+  "env": "Al_TrainingRoom",
+  "place": "Training Room",
+  "variant": "Day",
+  "grounds": [
+   {
+    "ground": 110101,
+    "stages": 15
+   }
+  ],
+  "stages": 15,
+  "battle": true,
+  "bytes": 1457964,
+  "thumb": "viewer/assets/stages/thumbs/Al_TrainingRoom_01_d.webp"
+ },
+ {
+  "scene": "Al_TrainingRoom_01_n",
+  "env": "Al_TrainingRoom",
+  "place": "Training Room",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 110102,
+    "stages": 24
+   }
+  ],
+  "stages": 24,
+  "battle": true,
+  "bytes": 1347112,
+  "thumb": "viewer/assets/stages/thumbs/Al_TrainingRoom_01_n.webp"
+ },
+ {
+  "scene": "Al_TrainingRoom_01_s",
+  "env": "Al_TrainingRoom",
+  "place": "Training Room",
+  "variant": "Sunset",
+  "grounds": [
+   {
+    "ground": 110104,
+    "stages": 6
+   }
+  ],
+  "stages": 6,
+  "battle": true,
+  "bytes": 1374736,
+  "thumb": "viewer/assets/stages/thumbs/Al_TrainingRoom_01_s.webp"
+ },
+ {
+  "scene": "Al_Underpass_01_n",
+  "env": "Al_Underpass",
+  "place": "Underpass",
+  "variant": "Night",
+  "grounds": [
+   {
+    "ground": 70101,
+    "stages": 7
+   }
+  ],
+  "stages": 7,
+  "battle": true,
+  "bytes": 325776,
+  "thumb": "viewer/assets/stages/thumbs/Al_Underpass_01_n.webp"
+ },
+ {
+  "scene": "Dl_Winterforest_01",
+  "env": "Dl_Winterforest",
+  "place": "Winter Forest",
+  "variant": "Default",
+  "grounds": [
+   {
+    "ground": 220101,
+    "stages": 0
+   }
+  ],
+  "stages": 0,
+  "battle": true,
+  "bytes": 439620,
+  "thumb": "viewer/assets/stages/thumbs/Dl_Winterforest_01.webp"
+ },
+ {
+  "scene": "Sys_Costumroom_01_d",
+  "env": "Sys_Costumroom_01",
+  "place": "Costume Room",
+  "variant": "Day",
+  "grounds": [],
+  "stages": 0,
+  "battle": false,
+  "bytes": 316572,
+  "thumb": "viewer/assets/stages/thumbs/Sys_Costumroom_01_d.webp"
+ },
+ {
+  "scene": "Tr_Minatopool_01_n",
+  "env": "Tr_Minatopool",
+  "place": "Minato Pool (story)",
+  "variant": "Night",
+  "grounds": [],
+  "stages": 0,
+  "battle": false,
+  "bytes": 1704920,
+  "thumb": "viewer/assets/stages/thumbs/Tr_Minatopool_01_n.webp"
+ }
+]
