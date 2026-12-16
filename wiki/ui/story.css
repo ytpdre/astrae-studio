@@ -1,0 +1,873 @@
+/* Story library, reader and player (ui/story.js). Colours follow the in-game story screen. */
+.storydlg{--muted:color-mix(in srgb,var(--ink) 62%,transparent);--paper:var(--surface);--card:var(--bg);width:min(1180px,96vw);height:min(860px,92vh);max-height:none;padding:0;display:none;flex-direction:column}
+.storydlg[open]{display:flex}
+.storyhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.storyhead h2{margin:0;font-size:22px}
+.storytabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line)}
+.storytabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.storytabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.storybody{flex:1;overflow:auto;padding:16px 20px 28px}
+.st-arc{margin:0 0 26px}
+.st-arc>h3{margin:0 0 4px;font-size:18px}
+.st-arc>.cdesc{margin:0 0 10px;color:var(--muted);font-size:14px;max-width:76ch}
+.st-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.st-ep{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card,transparent)}
+.st-ep .num{font-size:12px;color:var(--muted)}
+.st-ep b{font-size:15px;line-height:1.35}
+.st-ep .epdesc{font-size:13px;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.st-ep .meta{font-size:12px;color:var(--muted)}
+.st-ep .faces{display:flex;gap:3px;flex-wrap:wrap}
+.st-ep .faces img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top;background:var(--line)}
+.st-ep .acts{display:flex;gap:6px;margin-top:auto}
+.st-ep.nostory{opacity:.65}
+.st-char{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.st-char .pic{width:72px;height:72px;border-radius:14px;object-fit:cover;object-position:top;background:var(--line)}
+.st-char h3{margin:0 0 6px;font-size:17px}
+.st-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.st-chips button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:transparent;color:var(--ink);cursor:pointer}
+.st-chips button:hover{border-color:var(--ink)}
+.st-chips .lbl{font-size:12px;color:var(--muted);align-self:center;min-width:80px}
+
+/* Reader */
+.reader{max-width:820px;margin:0 auto}
+.reader .rhead{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.reader .rhead h3{margin:0;font-size:19px;flex:1}
+.rline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.rline .who{font-weight:700;font-size:14px}
+.rspeak{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.rface{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;background:var(--surface-3,#2a2c33);box-shadow:0 0 0 1px var(--line)}
+.rface.none{display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:18px}
+/* a voiced line's icon is its play button: the play / pause badge on its corner, a pulsing ring and a tinted row while it plays */
+.rline .playbtn.rvoice{position:relative;width:44px;height:44px;padding:0;border-radius:50%;background:none;color:inherit;cursor:pointer;overflow:visible}
+.rvoice .rface{display:grid;transition:filter .15s}
+.rvoice > svg{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;padding:5px;border-radius:50%;background:var(--play-bg);color:var(--play-ink);box-shadow:0 0 0 2px var(--surface,var(--bg));transition:background .15s,color .15s}
+.rvoice:hover > svg{background:var(--accent);color:var(--on-accent)}
+.rvoice:hover .rface{filter:brightness(1.08)}
+.rvoice.bare{background:var(--surface-3,#2a2c33);box-shadow:0 0 0 1px var(--line)}
+.rvoice.bare > svg{position:static;width:44px;height:44px;padding:14px;background:none;color:var(--ink);box-shadow:none}
+.rvoice.on > svg{background:var(--star);color:var(--on-star)}
+.rvoice.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--star);animation:rvoicepulse 1.2s ease-out infinite;pointer-events:none}
+@keyframes rvoicepulse{0%{transform:scale(.94);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.rline:has(.rvoice.on){--rtint:color-mix(in srgb,var(--star) 7%,transparent);background:var(--rtint);box-shadow:0 0 0 8px var(--rtint);border-radius:2px}
+@media (prefers-reduced-motion:reduce){.rvoice.on::after{animation:none}}
+.rline .who small{font-weight:500;color:#c9a227;margin-left:8px;font-size:12px}
+.rline .txt{font-size:15px;line-height:1.6}
+.rline.narr .txt,.rline.full .txt{font-style:italic;color:var(--muted)}
+.rline.choice .txt{border:1px solid var(--line);border-radius:8px;padding:4px 10px;display:inline-block}
+.rline.title{grid-template-columns:1fr auto;text-align:center;font-weight:700;font-size:16px;padding:16px 0;border:0}
+.rline .vo{width:28px;height:28px}
+.rscene{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.rbg{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:10px 0 4px}
+
+/* Player */
+.vn{position:fixed;inset:0;z-index:1000;background:#000;display:none;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;font-family:var(--font)}
+.vn.on{display:flex}
+.vn-stage{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;background:#000;container-type:size;cursor:pointer}
+.vn-world{position:absolute;inset:0;transform-origin:50% 50%}
+.vn-bg{position:absolute;inset:0;transform-origin:50% 50%}
+.vn-bg img,.vn-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+/* square textures hold 4:3 art: drawn screen-wide at 4:3 and centred, as the game's 3120 x 2340 background group */
+.vn-bg img.sq{top:-16.667%;height:133.333%;object-fit:fill}
+.vn-bg .show{opacity:1}
+.vn-bg.colour{background:#000}
+.vn canvas.vn-chars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vn-pops{position:absolute;inset:0;pointer-events:none}
+.vn-pops img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;object-fit:fill}
+.vn-pops img.full{inset:0;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transform:none}
+.vn-emoji{position:absolute;width:9cqw;pointer-events:none;animation:vnpop .35s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes vnpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.vn-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s}
+.vn-fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.vn-fx.focus{opacity:1;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.0) 0 2deg,rgba(255,255,255,.22) 2deg 2.6deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 32%,#000 70%);mask:radial-gradient(circle at 50% 50%,transparent 32%,#000 70%)}
+.vn-fx.bokeh{opacity:1;background:radial-gradient(circle at 18% 30%,rgba(255,240,250,.5) 0 1.2cqw,transparent 1.4cqw),radial-gradient(circle at 80% 22%,rgba(255,240,250,.45) 0 .9cqw,transparent 1.1cqw),radial-gradient(circle at 70% 70%,rgba(255,240,250,.35) 0 1.6cqw,transparent 1.8cqw),radial-gradient(circle at 30% 80%,rgba(255,240,250,.3) 0 .7cqw,transparent .9cqw),linear-gradient(rgba(255,220,235,.12),rgba(255,220,235,.12))}
+.vn-fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* the dialogue block: a soft dark band at the bottom, name with a star, affiliation in gold */
+.vn-text ruby rt{font-size:.5em}
+.vn-text .vib{display:inline}
+@keyframes vnvib{0%{transform:translate(0,0)}25%{transform:translate(.06em,-.04em)}50%{transform:translate(-.05em,.05em)}75%{transform:translate(.04em,.03em)}}
+.vn-text .gc{color:var(--gc)}
+.shake-low{animation:vnshake .35s linear 1}
+.shake-mid{animation:vnshake .3s linear 2}
+.shake-high{animation:vnshake .22s linear 4}
+.shaking{animation:vnshake .4s linear infinite}
+@keyframes vnshake{0%,100%{translate:0 0}20%{translate:-.6cqw .3cqh}40%{translate:.5cqw -.4cqh}60%{translate:-.4cqw .2cqh}80%{translate:.3cqw .3cqh}}
+.vn-screen{position:absolute;color:#fffaf5;font-size:2.628cqw;text-shadow:0 0 .07cqw rgba(26,26,27,.95),0 0 .07cqw rgba(26,26,27,.95),0 0 .12cqw rgba(26,26,27,.6),.07cqw .09cqw .2cqw rgba(26,26,27,.6);transition:opacity .6s;pointer-events:none;max-width:70cqw;white-space:pre-wrap}
+/* Full narration (ScenarioLayerUI_T Dialogue_Full): no dim of its own (the script blurs the background); labels stack from
+   the top of the scroll view's clip, 2322 x 1188 units with its top left at (-1162, 556); 56-unit text, #fffaf5, NGUI
+   Outline (four copies at +-4 units, #1a1a1bb2); lines about 80 units apart, as in the game */
+.vn-full{position:absolute;left:12.756cqw;top:calc(50% - 17.821cqw);width:74.423cqw;height:38.077cqw;overflow:hidden;color:#fffaf5;display:flex;flex-direction:column;gap:.192cqw;font-size:1.795cqw;line-height:2.564cqw;text-shadow:0 0 .07cqw rgba(26,26,27,.95),0 0 .07cqw rgba(26,26,27,.95),0 0 .12cqw rgba(26,26,27,.6),.07cqw .09cqw .2cqw rgba(26,26,27,.6);opacity:0;transition:opacity .5s;pointer-events:none}
+.vn-full p{margin:0}
+.vn-full.on{opacity:1}
+.vn-title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;opacity:0;transition:opacity .8s;pointer-events:none}
+.vn-title.on{opacity:1}
+.vn-title .kind{font-size:1.3cqw;letter-spacing:.3em;color:#e8c33a;text-transform:uppercase}
+.vn-title .big{font-size:3.4cqw;font-weight:700;margin-top:1cqh;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.vn-title.left{text-align:left;left:8cqw;top:auto;bottom:38cqh;transform:none}
+.vn-title.left .big{font-size:2.6cqw}
+/* Choices: the game's Btn_ScenarioSelect nine-slice (offset frame, sparkles, drop shadow). One prompt sits
+   centred; several options stack at the lower right. */
+.vn-chat{position:absolute;right:8cqw;top:8cqh;bottom:36cqh;width:30cqw;display:none;flex-direction:column;justify-content:flex-end;gap:1cqh;padding:2cqh 1.2cqw;background:rgba(240,243,248,.94);border-radius:1.4cqw;box-shadow:0 1cqh 4cqh rgba(0,0,0,.4);overflow:hidden}
+.vn-chat.on{display:flex}
+.vn-chat .m{max-width:82%;padding:.9cqh 1cqw;border-radius:1cqw;font-size:1.25cqw;line-height:1.4;color:#1d2230;background:#fff;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vn-chat .m.right{align-self:flex-end;background:#ffe36b}
+.vn-chat .m b{display:block;font-size:.95cqw;color:#5b6170;margin-bottom:.3cqh}
+.vn-chat .m.sys{align-self:center;background:transparent;box-shadow:none;color:#6b7180;font-size:1cqw}
+/* HUD: hide UI, auto, menu; the menu drops a column (skip, log, fast forward, settings, close). */
+.vn-info{position:absolute;left:1.5cqw;top:2cqh;color:rgba(255,255,255,.75);font-size:1.05cqw;z-index:5;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity .18s}
+.vn:not(.menu) .vn-info{opacity:0}
+.vn.logging .vn-dialog,.vn.logging .vn-screen,.vn.logging .vn-chat{visibility:hidden}
+/* hide interface: only the scene */
+.vn.clean .vn-dialog,.vn.clean .vn-hud,.vn.clean .vn-info,.vn.clean .vn-chat,.vn.clean .vn-screen{opacity:0!important;pointer-events:none}
+/* settings */
+/* Options: laid out like the game's screen (light page, white rows, gold sliders, Mute boxes). */
+.vn-settings{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;padding:4cqh 8cqw 3cqh 12cqw;overflow:auto;background:linear-gradient(160deg,#fafafb 0%,#ececef 100%);color:#2d2d31;cursor:auto}
+.vn-settings.on{display:flex}
+.vn-settings header{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.5cqh -4cqw}
+.vn-settings h3{margin:0;font-size:3.6cqh;font-weight:600}
+.vn-settings .vn-btn.back{width:6.4cqh;height:6.4cqh}
+.vn-settings h4{margin:2.4cqh 0 1.2cqh;font-size:3cqh;font-weight:600;display:flex;align-items:center;gap:.8cqh}
+.vn-settings h4::before{content:"";width:2cqh;height:2cqh;background:url(sprites/Img_CommonDeco_01.png) center/contain no-repeat;filter:brightness(.2)}
+.vn-settings .vrow{display:grid;grid-template-columns:1fr 5ch minmax(160px,40cqh) 12cqh;align-items:center;gap:2.6cqh;margin:0 0 1.2cqh;padding:1.6cqh 2.6cqh;background:#fff;border:1px solid #dedee3;border-radius:.6cqh;box-shadow:inset 0 0 0 .45cqh #fff,inset 0 0 0 calc(.45cqh + 1px) #ececf0}
+.vn-settings .vlabel{font-size:2.8cqh;font-weight:500;display:flex;align-items:center;gap:1.2cqh}
+.vn-settings .vlabel::before{content:"";width:.9cqh;height:.9cqh;border-radius:50%;background:#2d2d31}
+.vn-settings output{font-size:2.8cqh;font-weight:600;color:#7b6a43;text-align:right}
+.vn-settings .vtrack{--t:4.6cqh;position:relative;display:block;height:1.9cqh;margin:0 calc(var(--t) / 2);border-radius:999px;border:1px solid #e6c66e;background:linear-gradient(90deg,#f8d77c var(--p,50%),#f3f3f5 var(--p,50%))}
+.vn-settings .vtrack input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;left:calc(var(--t) / -2);top:50%;width:calc(100% + var(--t));height:var(--t);margin:0;transform:translateY(-50%);background:transparent;border:0;cursor:pointer}
+.vn-settings .vtrack input[type=range]::-webkit-slider-runnable-track{background:transparent;border:0}
+.vn-settings .vtrack input[type=range]::-moz-range-track{background:transparent;border:0}
+.vn-settings .vtrack input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C21.6 14.5 25.5 18.4 38 20 25.5 21.6 21.6 25.5 20 38 18.4 25.5 14.5 21.6 2 20 14.5 18.4 18.4 14.5 20 2Z' fill='%23fffdf6' stroke='%23e9bf55' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.vn-settings .vtrack input[type=range]::-moz-range-thumb{width:var(--t);height:var(--t);border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C21.6 14.5 25.5 18.4 38 20 25.5 21.6 21.6 25.5 20 38 18.4 25.5 14.5 21.6 2 20 14.5 18.4 18.4 14.5 20 2Z' fill='%23fffdf6' stroke='%23e9bf55' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.vn-settings .mute{display:flex;align-items:center;justify-content:flex-end;gap:1.6cqh;font-size:2.6cqh;color:#86868c;cursor:pointer}
+.vn-settings .mute input{-webkit-appearance:none;appearance:none;width:3.4cqh;height:3.4cqh;margin:0;border-radius:.7cqh;background:#9d9da3;display:grid;place-items:center;cursor:pointer}
+.vn-settings .mute input:checked{background:#2d2d31}
+.vn-settings .mute input:checked::after{content:"";width:1.6cqh;height:.9cqh;border-left:.35cqh solid #f8d77c;border-bottom:.35cqh solid #f8d77c;transform:translateY(-.2cqh) rotate(-45deg)}
+.vn-settings .hint{margin:1.6cqh 0 0;font-size:max(11px,1.8cqh);color:#8a8a90;line-height:1.5}
+.vn-loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.4cqw;background:#000;z-index:9}
+.vn-loading[hidden]{display:none}
+.vn-end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;color:#fff;background:rgba(0,0,0,.8);z-index:7;cursor:auto}
+.vn-end.on{display:flex}
+.vn-end button{font:inherit;font-size:1.4cqw;padding:1cqh 2cqw;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+@media (max-width:700px){.st-eps{grid-template-columns:1fr}.st-char{grid-template-columns:52px 1fr}.st-char .pic{width:52px;height:52px}}
+
+/* Artifacts and vignettes (ui/gear.js) */
+.gfilters{margin-left:auto;display:flex;gap:8px;align-items:center}
+.gfilters select,.gfilters input{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.gfilters input{width:220px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));gap:14px;margin-top:10px}
+.gcard{display:grid;grid-template-columns:120px 1fr;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.gimg{border:0;padding:0;background:var(--line);border-radius:12px;overflow:hidden;cursor:pointer;width:120px;height:120px}
+.gimg img{width:100%;height:100%;object-fit:contain}
+.gpic{width:120px;height:120px;border-radius:12px;background:var(--line);display:block}
+.gbody h3{margin:2px 0 6px;font-size:17px}
+.gbody .crumb{margin:0;font-size:12px;color:var(--muted)}
+.gquote{margin:6px 0 8px;color:var(--muted);font-size:14px}
+.gowner{margin:4px 0;font-size:13px}
+.gstats{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.gstats th,.gstats td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.gstats td.num,.gstats th.num{text-align:right;font-variant-numeric:tabular-nums}
+.gstats tr.special th{color:var(--star,#c9a227)}
+.gskills{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gskills li{display:grid;grid-template-columns:76px 1fr;gap:8px;font-size:13px;line-height:1.5}
+.gstar{color:var(--star,#e8c33a);letter-spacing:-1px;font-size:12px;padding-top:2px}
+/* compendium: items, farming, runes, guide */
+.gsec{margin:18px 0 4px;font-size:15px}
+.gitem{grid-template-columns:88px 1fr;padding:12px}
+.gitem .gimg,.gitem .gpic{width:88px;height:88px}
+.gquote.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.grow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;margin-top:6px;font-size:13px}
+.glbl{color:var(--muted);font-size:12px;padding-top:3px}
+.gval{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.gnum{font-weight:600}.gsmall{color:var(--muted);font-size:12px}.gsmall2{color:var(--muted)}
+.gchips{display:flex;flex-wrap:wrap;gap:5px}
+.gchip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px 2px 2px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12px}
+.gchip .gcn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.gchip b{font-weight:600}.gchip i{font-style:normal;font-weight:700;color:var(--accent,#c0392b)}
+.gico{width:22px;height:22px;object-fit:contain;flex:none;border-radius:50%}
+.gfaces{display:flex;flex-wrap:wrap;gap:4px}
+.gface{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;overflow:hidden;background:var(--line);cursor:pointer;font-size:10px}
+.gface img{width:100%;height:100%;object-fit:cover}
+.gdrops{display:flex;flex-direction:column;gap:2px;width:100%}
+.gdrop{display:flex;gap:8px;text-align:left;padding:1px 0}.gdrop b{min-width:40px;font-variant-numeric:tabular-nums}
+.gfrom{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.gfarm{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.gnode{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:7px}
+.gnode header{display:flex;gap:10px;align-items:center}.gnode h4{margin:0;font-size:14px}.gnode small{color:var(--muted)}
+.gnn{width:28px;height:28px;flex:none;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.gsure .gchip{opacity:.75}
+.gfirst summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.grank{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;margin-top:5px}
+.geff tbody th{font-weight:500;vertical-align:middle}.geffn{display:flex;gap:6px;align-items:center}
+.geffnote{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--ink-3);max-width:70ch}.geffintro{margin:0 0 8px;font-size:12.5px;color:var(--muted)}.geff td{vertical-align:middle}.geff td{color:var(--muted)}.geff td b{color:var(--ink);font-weight:500}
+.gguides{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.gguide{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.gguide header{display:flex;justify-content:space-between;align-items:center;gap:8px}.gguide h3{margin:0 0 8px;font-size:16px}
+.gpager{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.gpage .gshot{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;margin-bottom:8px}
+.gpage .gshot img{object-fit:contain;background:#000}
+.gpage h4{margin:0 0 4px;font-size:14px}.gtext{margin:0;font-size:13px;line-height:1.55;white-space:pre-line}
+@media (max-width:700px){.ggrid{grid-template-columns:1fr}.gcard{grid-template-columns:72px 1fr}.gimg,.gpic,.gitem .gimg,.gitem .gpic{width:72px;height:72px}.gfilters{margin-left:0;width:100%}.gfilters input{flex:1;width:auto}.gfarm,.gguides{grid-template-columns:1fr}.grow{grid-template-columns:56px 1fr}}
+
+/* letterbox bars and black boxes are stretched over the whole frame, as in the game */
+/* phone call cut-in (#n;effect;radio) */
+/* Phone call: sizes and colours from the game's screen; left follows the caller's slot (story.js). */
+.vn-phone{position:absolute;left:50%;top:8.9cqh;width:47.6cqh;height:71.4cqh;transform:translateX(-50%);display:none;border:.6cqh solid #1d1d1f;border-image-source:none!important;border-radius:1.4cqh;background:#545f80;box-shadow:0 1cqh 3cqh rgba(0,0,0,.3);overflow:hidden}
+.vn-phone::before{content:"";position:absolute;inset:4.6cqh 1.2cqh 1.2cqh;border:1px solid rgba(160,168,196,.55);border-radius:1cqh}
+.vn-phone.on{display:block}
+.vn-phone .bar{position:absolute;left:0;right:0;top:0;height:3.6cqh;background:#141414 center/96% auto no-repeat}
+.vn-phone .oncall{position:absolute;left:2.3cqh;top:5.6cqh;font-size:1.3cqh;font-weight:700;letter-spacing:.03em;padding:.35cqh .9cqh;border-radius:.5cqh;background:#a4a4af;color:#2b2f3c}
+.vn-phone .oncall::before{content:"• ";color:#5b7bd6}
+.vn-phone .deco{position:absolute;right:1cqw;bottom:2cqh;width:5cqw;height:5cqw;background:center/contain no-repeat;opacity:.18}
+/* title cards: chapter emblem with a small spaced title; art cards for To Be Continued / Fin */
+/* Chapter card as the game draws it: emblem, a dotted rule with two sparkles, the title in spaced letters. */
+.vn-title[data-style=chapter]{top:0;bottom:0;transform:none;background:#1a191c}
+.vn-title[data-style=chapter] .kind{display:none}
+.vn-title .emblem{position:absolute;left:50%;top:22.2cqh;height:29.8cqh;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain}
+.vn-title .rule{position:absolute;left:0;right:0;top:47.2cqh;display:grid;grid-template-columns:1fr 1.6cqh 18.2cqh 1.6cqh 1fr;align-items:center;gap:.8cqh}
+.vn-title .rule i{height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 2px,transparent 2px 6px)}
+.vn-title .rule b{height:1.6cqh;background:url(sprites/Img_CommonDeco_01.png) center/contain no-repeat;opacity:.85}
+.vn-title[data-style=chapter] .big{position:absolute;left:0;right:0;top:63cqh;transform:translateY(-50%);margin:0;font-size:4.3cqh;font-weight:500;letter-spacing:.14em;text-shadow:none}
+.vn-title[data-style^=episode] .big,.vn-title[data-style=place] .big{font-size:1.9cqw}
+.vn-title .art{display:block;margin:0 auto;max-width:42cqw}
+.vn-screen{font-style:normal}
+.vn-screen i,.vn-screen em{font-style:italic}
+
+/* story list: quests folded into episode cards, slim rows, character date tables */
+.st-quests{list-style:none;margin:6px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:3px}
+.st-quests li{display:flex;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.35}
+.st-quests .qk{flex:none;min-width:0;font-weight:600;color:var(--ink);opacity:.7;white-space:nowrap}
+.st-quests .qk::after{content:" ·"}
+.st-questrow{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;padding:6px 12px;border:1px dashed var(--line);border-radius:10px}
+.st-questrow>.num{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:8px}
+.st-questrow .st-quests{border:0;padding:4px 0;margin:0;flex-direction:row;flex-wrap:wrap;column-gap:18px}
+details.st-char{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0}
+details.st-char>summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none}
+details.st-char>summary::-webkit-details-marker{display:none}
+details.st-char .pic{width:44px;height:44px;border-radius:10px}
+.st-charname{display:flex;flex-direction:column}
+.st-charname small{color:var(--muted);font-size:12px}
+.st-charbody{padding:0 14px 14px 70px;display:flex;flex-direction:column;gap:10px}
+.st-dates{border-collapse:collapse;font-size:13px;width:auto}
+.st-dates th,.st-dates td{padding:4px 10px 4px 0;text-align:left;vertical-align:middle}
+.st-dates thead th{font-size:12px;color:var(--muted);font-weight:600}
+.st-dates tbody th{font-weight:500;white-space:nowrap;padding-right:16px}
+.st-dates td button{font:inherit;font-size:12px;min-width:30px;padding:3px 8px;margin:0 4px 0 0;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.st-dates td button:hover{border-color:var(--ink)}
+.rline.branch{margin-left:28px;border-left:2px solid var(--line);padding-left:10px}
+.rline.branch::before{content:attr(data-branch);grid-column:1/-1;font-size:11px;color:var(--muted)}
+.rline .opt{font-size:14px}
+.rbg{max-height:none;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+@media (max-width:700px){.st-charbody{padding-left:14px}}
+.st-charbody{flex-direction:row;flex-wrap:wrap;column-gap:36px;align-items:flex-start}
+.st-charbody>.st-chips{flex-basis:100%}
+.st-dates{width:auto!important;table-layout:auto}
+.st-dates td{min-width:76px}
+/* the phone's status bar and label sit above the caller's silhouette */
+.vn-phone.over{background:none;box-shadow:none;border-color:transparent;border-image:none;pointer-events:none}
+.st-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);opacity:.75;cursor:pointer;user-select:none}
+.st-toggle input{accent-color:var(--accent,#e8476a);margin:0}
+.vn-phone.over::before{display:none}
+.vn-phone.over::after{content:"";position:absolute;left:0;right:0;bottom:0;top:3.6cqh;/* ScenarioPhoneEffect_T Deco_Character: Sprite_Gradient #29295866 over Sprite_Dim #2756954c, then Sprite_BGEffect #7588c31a */background:linear-gradient(rgba(117,136,195,.1),rgba(117,136,195,.1)),linear-gradient(rgba(41,41,88,.4),rgba(41,41,88,.4)),linear-gradient(rgba(39,86,149,.3),rgba(39,86,149,.3))}
+.vn-title.on[data-style=chapter]~.vn-hud{opacity:0;pointer-events:none}
+/* Select cut-in (#cutinon Select1): Shunin in a dark diagonal panel at the right, measured on the game's screen */
+
+/* ===== From the game's prefabs (tools/dump_ui_prefabs.py -> inbuild/ui_prefabs/*.json); 1 unit = 100/3120 cqw ===== */
+/* Dialogue (ScenarioLayerUI_T Panel_1/Bottom/Dialogue): gradient 558 high, name at 400 from the left and 472 up,
+   affiliation 407 up in #ffe491, text box 400 in from both sides between 83 and 365 up. */
+.vn-dialog{position:absolute;left:0;right:0;bottom:0;height:17.885cqw;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;
+  background:linear-gradient(to top,rgba(26,26,27,.95) 0%,rgba(26,26,27,.75) 45%,rgba(26,26,27,0) 100%)}
+.vn-dialog.on{opacity:1}
+.vn-name{position:absolute;left:12.821cqw;bottom:14.006cqw;height:2.244cqw;display:flex;align-items:center;font-weight:700;font-size:2.244cqw;line-height:1;letter-spacing:-0.032cqw;
+  text-shadow:0 0 0.096cqw rgba(0,0,0,.55),0 0.064cqw 0.128cqw rgba(0,0,0,.4)}
+.vn-name::before{content:"";position:absolute;left:-2.019cqw;top:50%;width:1.346cqw;height:1.346cqw;margin-top:-0.673cqw;margin-left:0.064cqw;background:url(sprites/Img_ScenarioNameDeco.png) center/contain no-repeat}
+.vn-name:empty{display:none}
+.vn-nick{position:absolute;left:12.885cqw;bottom:12.404cqw;font-size:1.282cqw;line-height:1;letter-spacing:-0.064cqw;color:#ffe491;font-weight:600;text-shadow:0 0 0.096cqw rgba(0,0,0,.55)}
+.vn-text{position:absolute;left:12.821cqw;right:12.821cqw;top:6.186cqw;height:9.038cqw;overflow:hidden;font-size:1.795cqw;line-height:2.179cqw;white-space:pre-wrap;
+  text-shadow:0 0 0.096cqw rgba(0,0,0,.5),0 0.064cqw 0.128cqw rgba(0,0,0,.35)}
+.vn-dialog.narr .vn-text{font-style:italic}
+/* Next marker (Panel_3/Bottom/Indicator): Img_CommonTopUIDeco 70x72, centre 312 from the right and 123 up; TweenPosition y 15 -> 0, 0.4 s ping-pong */
+.vn-next{position:absolute;right:8.878cqw;bottom:2.788cqw;width:2.244cqw;height:2.308cqw;background:url(sprites/Img_CommonTopUIDeco.png) center/contain no-repeat;opacity:0;animation:vnnext .4s ease-in-out infinite alternate}
+.vn-dialog.done .vn-next{opacity:1}
+@keyframes vnnext{from{transform:translateY(-0.481cqw)}to{transform:none}}
+
+/* Choices (Panel_3/Center/UserSelect): ScenarioSelectBtn_T is a 1880x178 Btn_ScenarioSelect, 180 apart, in the centre grid;
+   with the phone up the side grid (1318 wide, centred +799 / -320) is used. Open clip: scale .97 -> .99 -> 1 and alpha 0 -> 1 in .167 s;
+   press clip (UIAni_ScenarioSelect): scale 1 -> .95 (.083) -> 1 (.133) -> 1.03 (.5) -> 1 (.583), alpha 1 -> 0 from .133 to .5. */
+.vn-choice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;gap:0.057cqw;width:53.508cqw}
+.vn-choice.side{left:calc(50% + 22.741cqw);top:calc(50% + 9.108cqw)}
+.vn-choice.side{width:37.512cqw}
+.vn.select .vn-choice{top:calc(50% + 9.936cqw)}
+.vn-choice.on{display:flex}
+.vn-choice .opt{font:inherit;height:5.066cqw;padding:0.228cqw 0 0;border-style:solid;border-width:0 1.822cqw 0 2.334cqw;
+  border-image:url(sprites/Btn_ScenarioSelect.png) 0 64 0 82 fill / 0 1.822cqw 0 2.334cqw;background:none;color:#454545;font-size:1.795cqw;font-weight:500;
+  display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:vnselopen .417s both}
+.vn-choice.side .opt{padding-left:0.569cqw}
+.vn-choice .opt span{line-height:1.2}
+.vn-choice .opt:hover{filter:brightness(1.03)}
+.vn-choice .opt.pressed{animation:vnselpress .583s both}
+.vn-choice.picked .opt:not(.pressed){animation:vnselfade .367s .133s both}
+@keyframes vnselopen{0%{transform:scale(.97);opacity:0}20%{transform:scale(.99)}40%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes vnselpress{0%{transform:none;opacity:1}14.3%{transform:scale(.95)}22.9%{transform:none;opacity:1}85.7%{transform:scale(1.03);opacity:0}100%{transform:none;opacity:0}}
+@keyframes vnselfade{to{opacity:0}}
+
+/* HUD (Panel_3/Top/SideBarMenu): Btn_Common_02 discs 124 across, 140 apart; the top row's last button centres 86 from the right
+   and 85 from the top; the menu column below it at 265, 405, 545, 685 from the top on a dotted Img_CommonDot_04 line (#616168, 0.9).
+   Auto on: Btn_Common_03_1 #353536 disc with the #ffe491 ring turning 180 deg per 1.8 s and the play mark. */
+.vn-hud{position:absolute;right:0.769cqw;top:0.737cqw;z-index:5;width:12.949cqw;height:23.205cqw;pointer-events:none}
+.vn-hud .vn-hrow{position:absolute;right:0;top:0;display:flex;gap:0.513cqw;pointer-events:auto}
+.vn-hud .vn-hcol{position:absolute;right:0;top:5.769cqw;display:flex;flex-direction:column;gap:0.513cqw;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:auto}
+.vn-hud.open .vn-hcol{opacity:1;visibility:visible}
+.vn-btn{position:relative;width:3.974cqw;height:3.974cqw;min-width:26px;min-height:26px;padding:0;border:0;background:url(sprites/Btn_Common_02.png) center/100% 100% no-repeat;display:grid;place-items:center;cursor:pointer}
+/* Icon sizes as NGUI draws them: the prefab's widget less the atlas sprite's trimmed padding (UIBasicSprite.drawingDimensions) */
+.vn-btn img{width:1.436cqw;height:1.436cqw;object-fit:contain;pointer-events:none}
+.vn-btn.hide img{width:1.436cqw;height:1.436cqw}
+.vn-btn.auto img{width:2.115cqw;height:1.923cqw}
+.vn-btn.menu img{width:1.538cqw;height:1.410cqw}
+.vn-btn.skip img{width:1.385cqw;height:1.026cqw}
+.vn-btn.log img{width:1.587cqw;height:1.322cqw;margin-top:0.321cqw}
+.vn-btn.opt img{width:1.620cqw;height:1.620cqw}
+.vn-btn.close img{width:1.410cqw;height:1.410cqw}
+.vn-btn.fast img{width:1.955cqw;height:1.731cqw}
+.vn-btn .on{position:absolute;inset:0;display:none;place-items:center}
+.vn-btn .on i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vn-btn .on .disc{width:2.628cqw;height:2.628cqw;background:#353536;-webkit-mask:url(sprites/Btn_Common_03_1.png) center/contain no-repeat;mask:url(sprites/Btn_Common_03_1.png) center/contain no-repeat}
+.vn-btn .on .ring{width:2.115cqw;height:1.923cqw;background:#ffe491;-webkit-mask:url(sprites/Btn_Scenario_Auto_01.png) center/contain no-repeat;mask:url(sprites/Btn_Scenario_Auto_01.png) center/contain no-repeat;animation:vnring 1.8s linear infinite}
+.vn-btn .on .play{width:0.705cqw;height:0.962cqw;margin-left:0.096cqw;background:#ffe491;-webkit-mask:url(sprites/Btn_Scenario_Auto_02.png) center/contain no-repeat;mask:url(sprites/Btn_Scenario_Auto_02.png) center/contain no-repeat}
+.vn-btn .on .fastico{width:1.955cqw;height:1.731cqw;background:#ffe491;-webkit-mask:url(sprites/Btn_Speed_02.png) center/contain no-repeat;mask:url(sprites/Btn_Speed_02.png) center/contain no-repeat}
+.vn-btn[aria-pressed=true] .on{display:grid}
+.vn-btn.auto[aria-pressed=true]>img,.vn-btn.fast[aria-pressed=true]>img{visibility:hidden}
+@keyframes vnring{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-180deg)}}
+.vn-title.on[data-style=chapter]~.vn-hud{opacity:0;pointer-events:none}
+
+/* Select cut-in (ScenarioCutInSelect_T + UIAni_ScenarioCutInSelect_Open): the panel slides in from +400 (40 at .167 s, 0 at .667 s),
+   Sprite_Dim #29292b fades to .502 over .333 s, the portrait and the choice fade in from .333 to .667 s. */
+.vn-seldim{position:absolute;inset:0;background:#29292b;opacity:0;pointer-events:none}
+.vn.select .vn-seldim{animation:vnseldim .333s linear forwards}
+.vn-selpanel{position:absolute;inset:0;background:#fff;clip-path:polygon(86.9% 0,100% 0,100% 100%,56.6% 100%);opacity:0;pointer-events:none}
+.vn-selpanel div{position:absolute;inset:0;background:#1a1a1b;clip-path:polygon(87.5% 0,100% 0,100% 100%,57.3% 100%)}
+.vn.select .vn-selpanel{opacity:1;animation:vnselslide .667s linear both}
+.vn.select .vn-choice.on{animation:vnselin .667s linear both}
+@keyframes vnseldim{to{opacity:.502}}
+@keyframes vnselslide{0%{transform:translateX(12.821cqw)}25%{transform:translateX(1.282cqw);animation-timing-function:ease-out}100%{transform:none}}
+@keyframes vnselin{0%,50%{opacity:0}100%{opacity:1}}
+
+/* Select cut-in: the portrait is drawn over the white edge and the dark panel, not clipped to it (as in the game). */
+
+/* Arc headers: the story-pack banner over the arc's key art (an animated vignette, or the banner art blurred) */
+.st-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(240px,32vw,430px);margin:0 0 14px;border-radius:14px;background:#0c1020}
+.st-hero.plain{min-height:0;background:none;border-radius:0}
+.st-hero .art{position:absolute;inset:0;z-index:0;pointer-events:none}
+.st-hero .art.blur{inset:-40px;background-position:70% 50%;background-size:cover;filter:blur(18px) saturate(1.15);opacity:.65;transition:opacity .6s}
+.st-hero .art.still{left:30%;transition:opacity .6s;background-position:center;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.st-hero canvas.art{width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.st-hero.alive canvas.art{opacity:1}
+.st-hero.alive .art.blur,.st-hero.alive .art.still{opacity:0}
+.st-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 92%,transparent) 26%,color-mix(in srgb,var(--paper) 55%,transparent) 46%,transparent 68%),
+             linear-gradient(0deg,var(--paper) 0%,transparent 42%)}
+.st-hero.plain::after{display:none}
+.st-hero .copy{position:relative;z-index:2;padding:22px 24px 16px;max-width:min(560px,62%)}
+.st-hero.plain .copy{padding:0;max-width:none}
+.st-hero .banner{display:block;width:min(300px,100%);aspect-ratio:646/248;margin:0 0 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.st-hero h3{margin:0 0 4px;font-size:18px}
+.st-hero .cdesc{margin:0;color:var(--muted);font-size:14px;max-width:62ch;white-space:pre-line}
+@media (max-width:700px){.st-hero{min-height:0}.st-hero .copy{max-width:none}
+  .st-hero::after{background:linear-gradient(0deg,var(--paper) 18%,color-mix(in srgb,var(--paper) 70%,transparent) 55%,transparent 100%)}}
+
+/* Log, as the game's ScenarioLog_Popup (units: 3120 across): the scene dimmed and blurred behind; "✦ Log" (48) at the top
+   left and the round back button at the top right; rows of speaker name (62, white) over the line (46), the voice button
+   (84) to their left, a phone badge after a message's name, and choices as a #616168 SELECT pill (22) beside the text. */
+.vn-log{position:absolute;inset:0;z-index:8;display:none;overflow-y:auto;color:#fff;cursor:auto;background:rgba(12,12,14,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);scrollbar-width:thin}
+.vn-log.on{display:block}
+.vn-loghead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:1.6cqw 2.6cqw 1.2cqw 4.6cqw;background:linear-gradient(rgba(12,12,14,.95) 60%,transparent)}
+.vn-loghead h3{display:flex;align-items:center;gap:.9cqw;margin:0;font-size:1.538cqw;font-weight:600;letter-spacing:0;color:#fff}
+.vn-loghead h3 img{width:1.25cqw;height:1.25cqw}
+.vn-loghead .vn-btn.back{position:static;width:3.4cqw;height:3.4cqw}
+.vn-loglist{padding:1.6cqw 8cqw 8cqw 17.8cqw}
+.vn-logline{position:relative;padding:0 0 3.2cqw}
+.vn-logline b{display:flex;align-items:center;gap:.8cqw;font-size:1.987cqw;font-weight:700;line-height:1.2;margin:0 0 .9cqw}
+.vn-logline p{margin:0;font-size:1.474cqw;line-height:1.55;font-weight:500}
+.vn-logline .badge{display:inline-grid;place-items:center;width:1.86cqw;height:1.86cqw;border-radius:50%;background:#fff url(sprites/Btn_Common_03_1.png) center/contain}
+.vn-logline .badge img{height:1.346cqw;filter:brightness(.28)}
+.vn-replay{position:absolute;left:-4.2cqw;top:0;width:2.7cqw;height:2.7cqw;padding:0;border:0;background:none;cursor:pointer;opacity:.9}
+.vn-replay img{width:95.24%;height:95.24%;margin:2.38%}
+.vn-replay:hover{opacity:1;transform:scale(1.06)}
+.vn-logline.sel{display:flex;align-items:baseline;gap:1.3cqw}
+.vn-logline.sel .pill{flex:none;min-width:4cqw;padding:.2cqw .7cqw;border-radius:999px;background:#616168;font-size:.705cqw;font-weight:700;letter-spacing:.06em;text-align:center;transform:translateY(-.2cqw)}
+
+/* Story search: a box in the tab bar; results as cards with the matching lines */
+.st-search{display:inline-flex;align-items:center;gap:7px;flex:1 1 200px;max-width:320px;min-width:160px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted)}
+.st-search:focus-within{border-color:var(--ink);color:var(--ink)}
+.st-search svg{width:15px;height:15px;flex:none}
+.st-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:6px 0}
+.st-search input::-webkit-search-cancel-button{cursor:pointer}
+.st-hitcount{margin:0 0 12px;font-size:14px;font-weight:600}
+.st-hitcount .meta{font-weight:400;color:var(--muted)}
+.st-hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.st-hit{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card,transparent)}
+.st-hit .num{font-size:12px;color:var(--muted)}
+.st-hit .ttl{font-size:15px;line-height:1.35}
+.st-hit .snip{margin:0;font-size:13.5px;line-height:1.5;padding-left:10px;border-left:2px solid var(--line)}
+.st-hit .snip b{font-weight:700;margin-right:6px}
+.st-hit .meta{font-size:12px;color:var(--muted)}
+.st-hit .acts{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.st-hits mark,.reader mark{background:color-mix(in srgb,#f2c94c 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.st-more{display:block;margin:14px auto 0}
+
+/* Jump back from the log (ours, not in the game): a quiet pill at the row's right, shown on hover or focus */
+.vn-logline{padding-right:11cqw}
+.vn-jump{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:.45cqw;padding:.35cqw .9cqw;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:.9cqw;font-weight:600;white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
+.vn-logline.sel .vn-jump{top:50%;transform:translateY(-50%)}
+.vn-jump svg{width:1.05cqw;height:1.05cqw;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vn-logline:hover .vn-jump,.vn-jump:focus-visible{opacity:1}
+.vn-jump:hover{background:rgba(255,255,255,.18)}
+@media (hover:none){.vn-jump{opacity:.85}}
+/* The menu column's dotted rule (Img_CommonDot_04, #616168), shown with the column as in the game */
+.vn-hline{position:absolute;right:1.891cqw;top:1.987cqw;width:0.192cqw;height:19.231cqw;background:#616168;opacity:0;-webkit-mask:url(sprites/Img_CommonDot_04.png) repeat-y center top/0.192cqw 0.513cqw;mask:url(sprites/Img_CommonDot_04.png) repeat-y center top/0.192cqw 0.513cqw;transition:opacity .25s}
+.vn-hud.open .vn-hline{opacity:.9}
+
+/* Shaking text (#vibtext lines, [vib] spans) */
+.vn .vib{display:inline}
+.vn .vw{white-space:nowrap}
+.vn .vc{display:inline-block}         /* moved each frame by shakeLetters() (story.js), as DialogLabel.VibrationEffect */
+
+/* Episode, place and end cards (units: 3120 across a 16:9 stage, 1755 down) */
+.vn-card{position:absolute;inset:0;pointer-events:none;color:#fff;opacity:0;transition:opacity .45s ease}
+.vn-card.on{opacity:1}
+.vn-card .star{display:block;width:1.122cqw;height:1.122cqw;opacity:.4}
+.vn-card[data-style=episode],.vn-card[data-style=tbc]{background:rgba(41,41,43,.82);-webkit-backdrop-filter:blur(1cqw);backdrop-filter:blur(1cqw)}
+.vn-card .mark{position:absolute;left:50%;top:calc(50% - 4.391cqw);width:8.269cqw;transform:translate(-50%,-50%);opacity:.28}
+.vn-card .num{position:absolute;left:0;right:0;top:calc(50% - 0.128cqw);transform:translateY(-50%);display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center}
+.vn-card .num span{font-size:1.41cqw;line-height:1;margin:0 1.122cqw;white-space:nowrap}
+.vn-card .num .dots{height:0.128cqw;background:rgba(255,255,255,.2);-webkit-mask:url(sprites/Img_CommonDot_01.png) repeat-x left center/7.628cqw 0.115cqw;mask:url(sprites/Img_CommonDot_01.png) repeat-x left center/7.628cqw 0.115cqw}
+.vn-card .num .dots:first-child{margin-right:1.058cqw}
+.vn-card .num .dots:last-child{margin-left:1.058cqw}
+.vn-card[data-style=episode] .name{position:absolute;left:0;right:0;top:calc(50% + 2.244cqw);transform:translateY(-50%);text-align:center;font-size:2.083cqw;letter-spacing:0.032cqw;line-height:1.1}
+/* Small Left / Right: a #29292b banner (Img_CommonFrameDeco_03, its checker end showing) with a star and the title */
+.vn-card .band{position:absolute;top:calc(50% - 12.917cqw);transform:translateY(-50%);height:3.846cqw;display:flex;align-items:center;gap:0.256cqw;font-size:2.051cqw;line-height:1;white-space:nowrap}
+.vn-card .band::before{content:"";position:absolute;inset:0;z-index:-1;background:#29292b}
+.vn-card[data-style=episode_sl] .band{left:0;padding:0 6.859cqw 0 8.429cqw}
+.vn-card[data-style=episode_sl] .band::before{-webkit-mask:url(sprites/Img_CommonFrameDeco_03.png) right center/9.84cqw 100% no-repeat,linear-gradient(#000,#000) left center/calc(100% - 4.808cqw) 100% no-repeat;mask:url(sprites/Img_CommonFrameDeco_03.png) right center/9.84cqw 100% no-repeat,linear-gradient(#000,#000) left center/calc(100% - 4.808cqw) 100% no-repeat}
+.vn-card[data-style=episode_sr] .band{right:0;padding:0 8.429cqw 0 6.859cqw}
+.vn-card[data-style=episode_sr] .band::before{-webkit-mask:url(sprites/Img_CommonFrameDeco_03.png) left center/9.84cqw 100% no-repeat,linear-gradient(#000,#000) right center/calc(100% - 4.808cqw) 100% no-repeat;mask:url(sprites/Img_CommonFrameDeco_03.png) left center/9.84cqw 100% no-repeat,linear-gradient(#000,#000) right center/calc(100% - 4.808cqw) 100% no-repeat}
+.vn-card .band .star{width:1.346cqw;height:1.346cqw;opacity:1}
+/* Location: a pin and the place name on a half banner (Img_CommonFrameHalfDeco_03) at the top left */
+.vn-card .loc{position:absolute;left:0;top:12.115cqw;transform:translateY(-50%);height:2.5cqw;display:flex;align-items:center;gap:0.994cqw;padding:0 4.808cqw 0 3.942cqw;font-size:1.538cqw;line-height:1;white-space:nowrap}
+.vn-card .loc::before{content:"";position:absolute;inset:0;z-index:-1;background:#29292b;-webkit-mask:url(sprites/Img_CommonFrameHalfDeco_03.png) right center/3.397cqw 100% no-repeat,linear-gradient(#000,#000) left center/calc(100% - 3.333cqw) 100% no-repeat;mask:url(sprites/Img_CommonFrameHalfDeco_03.png) right center/3.397cqw 100% no-repeat,linear-gradient(#000,#000) left center/calc(100% - 3.333cqw) 100% no-repeat}
+.vn-card .loc img{width:1.282cqw;height:1.795cqw}
+.vn-card .loc span{opacity:.8;text-shadow:0 0 0.192cqw rgba(0,0,0,.5)}
+/* To Be Continued / Fin: 710 x 120, 90 from the right and 89 from the bottom */
+.vn-card .art{position:absolute;right:2.885cqw;bottom:2.853cqw;width:22.756cqw;height:3.846cqw;object-fit:contain;object-position:right center;font-size:2.564cqw;text-align:right;font-weight:600}
+.vn-card.on[data-style=tbc]~.vn-hud{opacity:0;pointer-events:none}
+/* Character introduction: name 75 (right 174, bottom 350), affiliation 50 #ffe491 (right 178, bottom 265),
+   description 44 #a8a6b0 (right 178, from 248 above the bottom); dotted rule at 335 ending in a star 125 from the right */
+.vn-introback{position:absolute;inset:0;background:rgba(41,41,43,.85);-webkit-backdrop-filter:blur(1cqw);backdrop-filter:blur(1cqw);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.vn-introback.on{opacity:1}
+.vn-introback .dots{position:absolute;left:3.75cqw;right:3.75cqw;bottom:10.673cqw;height:0.128cqw;background:rgba(255,255,255,.2);-webkit-mask:url(sprites/Img_CommonDot_01.png) repeat-x left center/7.628cqw 0.115cqw;mask:url(sprites/Img_CommonDot_01.png) repeat-x left center/7.628cqw 0.115cqw}
+.vn-introback .star{position:absolute;right:4.006cqw;bottom:10.176cqw;width:1.122cqw;height:1.122cqw;opacity:.4}
+.vn-card[data-style=intro] .name,.vn-card[data-style=intro] .aff,.vn-card[data-style=intro] .desc{position:absolute;text-align:right;line-height:1;white-space:nowrap}
+.vn-card[data-style=intro] .name{right:5.577cqw;bottom:11.218cqw;font-size:2.404cqw;font-weight:500;letter-spacing:0.032cqw}
+.vn-card[data-style=intro] .aff{right:5.705cqw;bottom:8.494cqw;font-size:1.603cqw;color:#ffe491}
+.vn-card[data-style=intro] .desc{right:5.705cqw;top:calc(100% - 7.949cqw);width:46.154cqw;margin:0;font-size:1.41cqw;line-height:1.3;color:#a8a6b0;white-space:normal}
+
+/* #menuoff: the menu buttons are hidden (closing cards); Esc still closes the player */
+.vn.nomenu .vn-hud{opacity:0;pointer-events:none}
+
+/* Hosts for the game's prefabs (ui/story-ngui.js) */
+.vn-host{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vn .ngui{font-family:var(--font)}
+.vn .ngui-lbl{font-weight:500}
+
+/* Cut-in windows: their background (inside the prefab's mask) and portraits */
+.vn-cutframe{overflow:hidden;background:#000}
+.vn-cutframe .vn-world{position:absolute;inset:0}
+
+/* Dialogue line spacing: DialogLabel spacingY 12, so a line is the font size + 12 units (56 + 12 = 68 by default) */
+
+/* Touch: the player takes its own gestures (two-finger tap hides the interface, swipe down opens the log); lists still scroll */
+.vn-stage{touch-action:none;-webkit-user-select:none;user-select:none}
+.vn-log,.vn-settings{touch-action:pan-y}
+
+.gpage{display:grid}.gpage>.gp{grid-area:1/1;visibility:hidden}.gpage>.gp.on{visibility:visible}
+.gpoolbtn{cursor:pointer;font-family:inherit;color:inherit}.gpoolbtn .gcaret{font-size:10px;color:var(--muted)}.gpoolbtn[aria-expanded=true] .gcaret{transform:rotate(180deg)}.gpoolbtn[aria-expanded=true]{border-color:var(--accent,#d4a72c)}
+.gpool{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:8px;background:var(--surface)}.gpool .gchip{font-size:11.5px}.gpool .gchip:not(:has(img)){padding-left:8px}
+.gdrops .gpool{background:var(--bg)}
+.gdrops .gwave{align-items:start}.gdrops .gwn{padding-top:6px}
+.glight{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:rgba(8,10,16,.82);cursor:zoom-out}
+.glight img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.gcard.gflash{animation:gflash 1.6s}
+@keyframes gflash{0%,50%{box-shadow:0 0 0 3px var(--accent,#d4a72c)}100%{box-shadow:none}}
+.gwaves{display:flex;flex-direction:column;gap:4px;padding:6px 8px;border-radius:8px;background:var(--surface)}
+.gwave{display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:center}.gwn{font-size:11px;font-weight:700;color:var(--ink-3)}
+.genemy{font:inherit;font-size:12px;color:inherit}button.genemy{cursor:pointer}button.genemy:hover{border-color:var(--accent,#d4a72c)}
+.genemy.boss{border-color:#c0475a;background:color-mix(in srgb,#c0475a 14%,var(--surface))}
+.geico{width:24px;height:24px;object-fit:cover;flex:none;border-radius:50%;background:var(--line)}
+/* enemy card */
+button.genemy[aria-expanded=true]{border-color:var(--accent,#d4a72c)}
+.gecard{margin-top:6px;padding:10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.gecard header{display:flex;gap:10px;align-items:center}.gecard header b{display:block;font-size:14px}.gecard header small{color:var(--ink-3);font-size:12px}
+.gebig{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.gestats{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:10px 0 0}
+.gestats div{padding:6px 8px;border-radius:6px;background:var(--surface)}.gestats dt{font-size:11px;color:var(--ink-3)}.gestats dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.geaff{display:flex;flex-direction:column;gap:4px;margin-top:8px}.geaff>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.geaff .glbl{min-width:52px}
+.gtype{display:inline-flex;align-items:center;gap:3px;font-size:12px}.gtico{width:20px;height:20px;object-fit:contain}
+/* narrow screens: nothing wider than the dialog */
+.gbody,.gval,.gcard{min-width:0}.gquote{overflow-wrap:anywhere}
+.gbody .gstats{display:block;overflow-x:auto}
+.gskills li>div{min-width:0}
+.gfilters{flex-wrap:wrap;min-width:0}.gfilters select{min-width:0}.gfilters input{min-width:0;flex:1 1 140px}
+@media (max-width:700px){
+  .geff thead{display:none}.geff,.geff tbody,.geff tr,.geff th,.geff td{display:block;width:auto}
+  .geff tr{padding:8px 0;border-bottom:1px solid var(--line)}.geff th,.geff td{border:0;padding:2px 0}
+  .gskills li{grid-template-columns:1fr;gap:2px}
+  .gcard{padding:10px}.gitem{grid-template-columns:56px 1fr}.gitem .gimg,.gitem .gpic{width:56px;height:56px}
+  .grow{grid-template-columns:1fr;gap:3px}.glbl{padding-top:0}
+}
+/* screen effects (ui/story-fx.js): render-group canvases, the multiplying parts, the post-processing vignette */
+.vn canvas.vn-fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vn canvas.vn-fxc.mul{mix-blend-mode:multiply}
+.vn-vignette{position:absolute;inset:0;pointer-events:none;background-size:100% 100%;mix-blend-mode:multiply;opacity:0}
+.vn-vignette.on{opacity:1}
+
+/* End of an episode: the game's Continue Scenario popup (dark frame, paper card, compass tab, name strip, pill buttons) */
+.vn-end{background:rgba(0,0,0,.82)}
+.vn-pop{position:relative;width:39.5cqw;background:#2a2a2d;border-radius:.45cqw;padding:.55cqw .55cqw 0;box-shadow:0 1cqw 3cqw rgba(0,0,0,.5);color:#3b3b3e;font-size:1.25cqw;cursor:auto}
+.vn-pop .paper{position:relative;min-height:18.2cqw;padding:2cqw 2.6cqw 3.2cqw;border-radius:.25cqw .25cqw 50% 50%/.25cqw .25cqw 1.4cqw 1.4cqw;
+  background:linear-gradient(115deg,transparent 0 30%,rgba(0,0,0,.035) 30% 42%,transparent 42% 62%,rgba(0,0,0,.03) 62% 70%,transparent 70%) top/100% 4cqw no-repeat,#f2f2f2;
+  display:flex;flex-direction:column;align-items:center}
+.vn-pop .paper::after{content:"";position:absolute;inset:.35cqw .35cqw auto auto;width:.35cqw;height:.35cqw;background:#9a9aa0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.vn-pop h3{margin:0;font-size:1.42cqw;font-weight:600;color:#3d3d40;letter-spacing:.01em}
+.vn-pop .rule{align-self:stretch;height:.9cqw;margin:.35cqw 0 0;background:radial-gradient(circle,#b5b5ba 0 .06cqw,transparent .07cqw) center/.38cqw .9cqw repeat-x;position:relative}
+.vn-pop .rule::after{content:"\2726";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.85cqw;color:#a3a3a8;background:#f2f2f2;padding:0 .4cqw}
+.vn-pop .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;width:100%;padding-top:1.5cqw}
+.vn-pop .body p{margin:0;font-size:1.3cqw;font-weight:500;text-align:center}
+.vn-pop .name{position:relative;width:28.2cqw;min-height:2.3cqw;display:flex;align-items:center;justify-content:center;padding:.3cqw 3cqw;background:#2d2d30;border-radius:.2cqw;color:#fff;font-size:1.32cqw;font-weight:500;text-align:center}
+.vn-pop .name::before,.vn-pop .name::after{content:"\2726";position:absolute;top:50%;transform:translateY(-50%);color:#7e7e85;font-size:1cqw}
+.vn-pop .name::before{left:.8cqw}.vn-pop .name::after{right:.8cqw}
+.vn-pop .foot{position:relative;height:5.4cqw;display:flex;align-items:center;justify-content:center;gap:.65cqw;padding-top:.8cqw}
+.vn-pop .foot::before{content:"";position:absolute;left:0;right:0;top:.25cqw;height:.2cqw;background:radial-gradient(circle,#77777d 0 .05cqw,transparent .06cqw) center/.32cqw .2cqw repeat-x}
+.vn-pop .foot::after{content:"\2727";position:absolute;left:50%;top:-.3cqw;transform:translateX(-50%);font-size:1.1cqw;color:#a99a86}
+.vn-pop .foot button{display:flex;align-items:center;gap:1.4cqw;width:11.7cqw;height:2.7cqw;padding:0 .3cqw;border-radius:999px;border:.15cqw solid #f5f5f5;box-shadow:inset 0 0 0 .12cqw #2a2a2d;background:#fafafa;color:#2d2d30;font:inherit;font-size:1.42cqw;font-weight:600;cursor:pointer}
+.vn-pop .foot button span{flex:1;text-align:center;margin-right:1.6cqw}
+.vn-pop .foot button i{flex:none;width:1.95cqw;height:1.95cqw;border-radius:50%;background:#2d2d30;position:relative}
+.vn-pop .foot .x i::before,.vn-pop .foot .x i::after{content:"";position:absolute;left:50%;top:50%;width:.95cqw;height:.17cqw;border-radius:.1cqw;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.vn-pop .foot .x i::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.vn-pop .foot .ok i::before{content:"";position:absolute;left:.62cqw;top:.38cqw;width:.42cqw;height:.85cqw;border:solid #7cc2f2;border-width:0 .18cqw .18cqw 0;transform:rotate(40deg)}
+.vn-pop .foot button:hover{filter:brightness(.96)}
+.vn-pop .foot button:focus-visible{outline:.15cqw solid #7cc2f2;outline-offset:.15cqw}
+/* the compass tab hanging from the top-left corner (Btn_QuickMenu, tinted the popup's light blue) */
+.vn-pop .tab{position:absolute;left:1.8cqw;top:-.25cqw;width:3.35cqw;height:4.7cqw;background:#2a2a2d;border-radius:0 0 1.7cqw 1.7cqw;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.25cqw}
+.vn-pop .tab i{width:2.85cqw;height:2.85cqw;border-radius:50%;background:#1c2030;position:relative}
+.vn-pop .tab i::after{content:"";position:absolute;inset:.18cqw;background:linear-gradient(160deg,#e9f6ff,#8fc8f2 55%,#5b98d8);-webkit-mask:url(icons/astrae-mark.png) center/contain no-repeat;mask:url(icons/astrae-mark.png) center/contain no-repeat}
+
+/* Reader: play from a part or a line (shown on hover; always on touch screens) */
+/* a labelled pill with the skip-to mark (the voice buttons keep the plain triangle), shown on the line under the pointer */
+.rplay{align-self:center;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;border:1px solid color-mix(in srgb,var(--star) 55%,transparent);border-radius:999px;
+  background:color-mix(in srgb,var(--star) 12%,var(--surface));color:var(--ink);font:600 12.5px/1 var(--font);white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .12s,background .12s}
+.rplay svg{width:13px;height:13px;flex:none;color:var(--star)}
+.rline:hover .rplay,.rscene .rplay,.rplay:focus-visible{opacity:1}
+.rplay:hover{background:var(--star);border-color:var(--star);color:var(--on-star)}
+.rplay:hover svg{color:var(--on-star)}
+.rline:hover{background:color-mix(in srgb,var(--star) 5%,transparent)}
+.rscene .rplay{height:26px;font-size:11.5px;text-transform:none;letter-spacing:0}
+@media (hover:none){.rplay{opacity:1}}
+@media (max-width:600px){.rline .rplay{width:30px;padding:0;justify-content:center}.rline .rplay span{display:none}}
+
+/* Words under the pointer: dictionary extensions (10ten Reader, Yomitan) find them by hit testing, which passes through
+   anything with pointer-events:none. Every text of the player takes the pointer while it is shown (clicks still move on). */
+.vn:not(.clean) .vn-dialog.on :is(.vn-name,.vn-nick,.vn-text),.vn:not(.clean) .vn-full.on,.vn-screen,.vn-host .ngui-lbl:not(:empty){pointer-events:auto}
+.vn-choice .opt{outline:none}
+.vn-choice .opt:focus-visible{filter:brightness(.95)}
+/* Hide interface: the full narration, and the blur and dim it puts on the scene, go with the rest */
+.vn.clean .vn-full{opacity:0!important;pointer-events:none}
+.vn.clean .vn-bg{filter:none!important}
+.vn.cleanfull .vn-dim{opacity:0!important}
+/* Language (ours): a HUD disc with the language's short name, and its list under the button row */
+.vn-btn.lang{color:#fff;font:600 1.15cqw/1 var(--font);letter-spacing:.02em}
+.vn-btn.lang:hover{color:#ffe491}
+.vn-langwrap{position:relative;display:flex}
+.vn-langs{position:absolute;right:0;top:calc(100% + .6cqw);display:none;flex-direction:column;min-width:10cqw;padding:.4cqw;border-radius:.8cqw;background:rgba(53,53,54,.94);box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);pointer-events:auto;z-index:2}
+.vn-langs.on{display:flex}
+.vn-langs button{font:500 1.1cqw/1 var(--font);color:#fff;background:none;border:0;border-radius:.5cqw;padding:.75cqw 1cqw;text-align:left;cursor:pointer;white-space:nowrap}
+.vn-langs button:hover{background:rgba(255,255,255,.1)}
+.vn-langs button[aria-checked=true]{color:#ffe491}
+.vn.clean .vn-langs{display:none}
+/* the audio player, moved into the story window while it is open, keeps clear of the last lines */
+.storydlg:has(> .player:not([hidden])) .storybody{padding-bottom:84px}
+
+/* Reader: floating Back to the list (upper left) and Back to top (lower right, raised over the audio player) */
+.rfloat{position:absolute;right:22px;bottom:22px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.storydlg:has(> .player:not([hidden])) .rfloat{bottom:92px}
+.rfbtn{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-float);cursor:pointer;transition:opacity .15s,transform .15s}
+.rfbtn svg{width:18px;height:18px}
+.rfbtn:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.rfbtn:not(.on){opacity:0;transform:translateY(6px);pointer-events:none}
+.rfback{position:sticky;top:0;height:0;z-index:3}
+.rfback .rfbtn{position:absolute;left:2px;top:4px}
+.rfback .rfbtn:not(.on){transform:translateY(-6px)}
+.rfback .rfplay{left:auto;right:2px;width:auto;display:inline-flex;align-items:center;white-space:nowrap;gap:7px;padding:0 18px 0 15px;border-radius:22px;font-size:14px;font-weight:600}
+.rfback .rfplay svg{width:15px;height:15px}
+.reader .rhead{min-height:52px;padding:0 64px}
+.reader .rhead h3{text-align:center}
+@media (max-width:760px){.reader .rhead{padding:0 100px 0 52px}.reader .rhead h3{text-align:left}}
+/* the language button shows with the expanded menu only */
+.vn-hud .vn-langwrap{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.vn-hud.open .vn-langwrap{opacity:1;visibility:visible}
+/* keyboard focus on the round buttons: a round gold ring, not the browser's square */
+.vn-btn{border-radius:50%}
+.vn-btn:focus{outline:none}
+.vn-btn:focus-visible{box-shadow:0 0 0 .2cqw #ffe491}
+
+/* Story videos (ScenarioVideo_Popup): a black block with the video fitted 16:9, the skip button at the top right
+   (Btn_Skip on a #29292b disc, 126..46 from the right, 122..51 from the top); the menu steps aside while it plays */
+.vn-movie{position:absolute;inset:0;background:#000;display:none;z-index:4}
+.vn-movie.on{display:block}
+.vn-movie video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vn-btn.vn-movieskip img{width:1.385cqw;height:1.026cqw}
+.vn-btn.vn-movieskip[hidden]{display:none}
+/* Subtitles: the story's caption style, centred low on the screen (as #stm 0,-78) */
+.vn-subs{position:absolute;inset:0;pointer-events:none;z-index:4}
+.vn-sub{left:50%;top:89%;transform:translate(-50%,-50%);text-align:center;max-width:80cqw}
+
+/* Video seek bar (ours): along the bottom while a video plays, shown with the expanded menu */
+.vn-vbar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;align-items:center;gap:1cqw;padding:2.4cqw 2.6cqw 1.4cqw;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0));opacity:0;transition:opacity .25s;pointer-events:none;cursor:auto}
+.vn-vbar.on{display:flex}
+.vn.menu .vn-vbar.on{opacity:1;pointer-events:auto}
+.vn-vplay{flex:none;width:2.6cqw;height:2.6cqw;min-width:24px;min-height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(53,53,54,.9);color:#fff;cursor:pointer}
+.vn-vplay svg{width:55%;height:55%}
+.vn-vplay:hover{color:#ffe491}
+.vn-vplay:focus{outline:none}
+.vn-vplay:focus-visible{box-shadow:0 0 0 .2cqw #ffe491}
+.vn-vbar input{flex:1;min-width:0;accent-color:#ffe491;margin:0;height:1.6cqw;min-height:16px;cursor:pointer}
+.vn-vbar output{flex:none;color:#fff;font-size:1.05cqw;text-shadow:0 1px 3px #000;white-space:nowrap}
+.vn-vbar.loading input{cursor:progress;opacity:.7}
+/* subtitles step up out of the way while the seek bar shows */
+.vn-sub{transition:top .25s,opacity .6s}
+.vn.menu .vn-sub{top:83%}
+
+/* Reader: a video as a card until it is played (no file is fetched before) */
+.rvideo{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;margin:10px 0 4px;border-radius:10px;overflow:hidden;
+  background:radial-gradient(ellipse at center,#232a3d 0%,#0b0f1a 75%)}
+.rvideo.on{background:#000}
+.rvideo video{width:100%;height:100%;display:block;object-fit:contain}
+.rvplay{width:64px;height:64px;display:grid;place-items:center;padding:0 0 0 4px;border:0;border-radius:50%;background:var(--star);color:var(--on-star);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s}
+.rvplay svg{width:26px;height:26px}
+.rvplay:hover{transform:scale(1.06)}
+.rvname{position:absolute;left:14px;bottom:12px;right:14px;color:#c9d1e4;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Reader pictures at the image viewer's shape: background art 4:3 (stretched back from its square texture), the rest whole */
+.rbg.bg43{aspect-ratio:4/3;object-fit:fill}
+.rbg.whole{aspect-ratio:auto;height:auto;object-fit:contain}
+/* compendium gear art at its own shape: artifacts tall (Img_Artifact_AF, 574x924), vignettes wide (Img_Vignette_VT, 924x584).
+   The art carries its own outline (cut corners), so no backing or rounding behind it */
+.gartifacts{grid-template-columns:140px 1fr}.gartifacts .gart{width:140px;height:auto;aspect-ratio:574/924;align-self:start}
+.gvignettes{grid-template-columns:220px 1fr}.gvignettes .gart{width:220px;height:auto;aspect-ratio:924/584;align-self:start}
+.gart.gimg{background:none;border-radius:0}.gart img{object-fit:fill}
+/* runes: the slot shape is the colour (Icon_RuneType_<Shape>) */
+.grune{--rk:var(--line-strong)}
+.grune[data-shape="Triangle"],.grunek[data-shape="Triangle"]{--rk:#d27c80}.grune[data-shape="Rectangle"],.grunek[data-shape="Rectangle"]{--rk:#e2b86d}
+.grune[data-shape="Pentagon"],.grunek[data-shape="Pentagon"]{--rk:#a187bc}.grune[data-shape="Hexagon"],.grunek[data-shape="Hexagon"]{--rk:#abc889}
+.grune[data-shape="Octagon"],.grunek[data-shape="Octagon"]{--rk:#8baad8}.grune[data-shape="CrossStar"],.grunek[data-shape="CrossStar"]{--rk:#a9bdcc}
+.grunek{display:flex;align-items:center;gap:8px;margin-top:24px}.grunek i{width:12px;height:12px;border-radius:50%;background:var(--rk)}.grunek .n{font-size:12px;font-weight:400;color:var(--muted)}
+@media (max-width:700px){.gartifacts{grid-template-columns:96px 1fr}.gartifacts .gart{width:96px;height:auto}.gvignettes{grid-template-columns:1fr}.gvignettes .gart{width:100%;height:auto}}
+
+/* Line maker (ui/story-maker.js) */
+.storytabs .st-makertab{display:inline-flex;align-items:center;gap:7px}
+.st-makertab small{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#f3e3a1;color:#2c2e35}
+.storydlg:has(.mk) .storybody{padding-top:12px}
+.mk{display:flex;flex-direction:column;gap:12px;outline:0}
+.mk-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mk-title{flex:1 1 180px;min-width:120px;font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 8px}
+.mk-title:hover,.mk-title:focus{border-color:var(--line);outline:0}
+.mk-bgbtn{display:inline-flex;align-items:center;gap:8px;max-width:240px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.mk-bgbtn:hover{border-color:var(--ink)}
+.mk-bgbtn img,.mk-bgbtn .mk-none{flex:none;width:52px;height:29px;object-fit:cover;border-radius:6px}
+.mk-bgbtn > span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-music,.mk-settings select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:190px}
+.mk-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.mk-acts label.btn{cursor:pointer}
+.mk-acts .btn:disabled{opacity:.4;cursor:default}
+.mk-none{display:grid;place-items:center;background:#000;color:#888;font-size:12px}
+.mk-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.mk-main{grid-template-columns:1fr}}
+.mk-left{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:8px;background:var(--surface,var(--bg));padding-bottom:4px}
+@media (max-width:900px){.mk-left{position:static}}
+.mk-tip{margin:0;font-size:11.5px;color:var(--muted)}
+
+/* the live stage: the player's dialogue box classes inside, sized by this box (cqw) */
+.mk-stage{position:relative;width:100%;aspect-ratio:16/9;container-type:size;overflow:hidden;border-radius:10px;background:#000;user-select:none;-webkit-user-select:none;touch-action:none;font-family:var(--font)}
+.mk-stage.dragging{cursor:grabbing!important}
+.mk-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mk-bg.sq{top:-16.667%;height:133.333%;object-fit:fill}
+.mk-chars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mk-dialog{z-index:2}
+.mk-stage .vib{display:inline}
+.mk-stage .vw{white-space:nowrap}
+.mk-stage .vc{display:inline-block}
+.mk-stage .gc{color:var(--gc)}
+.mk-stage ruby rt{font-size:.5em}
+.mk-where{position:absolute;left:1.2cqw;top:1.2cqw;z-index:3;padding:.3cqw .9cqw;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:max(10px,1.3cqw);font-weight:600;pointer-events:none}
+.mk-chartools{position:absolute;z-index:4;display:flex;align-items:center;gap:2px;padding:3px;border-radius:9px;background:rgba(23,25,31,.92);box-shadow:0 2px 8px rgba(0,0,0,.4);color:#fff;white-space:nowrap}
+.mk-chartools[hidden]{display:none}
+.mk-chartools b{font-size:12px;padding:0 6px 0 4px}
+.mk-chartools button{width:26px;height:24px;border:0;border-radius:6px;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.mk-chartools button:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.mk-chartools button:disabled{opacity:.35;cursor:default}
+.mk-phone{position:absolute;z-index:2;left:4cqw;top:6cqh;bottom:6cqh;width:30cqw;display:none;flex-direction:column;gap:1cqw;padding:1.2cqw;overflow:hidden;border-radius:2.2cqw;background:linear-gradient(#eef1f6,#dfe5ee);box-shadow:0 0 0 .6cqw #24365f,0 1cqw 3cqw rgba(0,0,0,.5)}
+.mk-phone.on{display:flex}
+.mk-phonebar{flex:none;text-align:center;font-size:1.2cqw;font-weight:700;letter-spacing:.2em;color:#5b6170}
+.mk-bub{max-width:85%;padding:.8cqw 1.2cqw;border-radius:1.2cqw;background:#fff;color:#1d2230;font-size:1.6cqw;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.12);align-self:flex-start}
+.mk-bub small{display:block;font-size:1.1cqw;color:#5b6170;margin-bottom:.2cqw}
+.mk-bub.out{align-self:flex-end;background:#cfe6ff}
+
+/* cast strip under the stage */
+.mk-caststrip{display:flex;flex-wrap:wrap;gap:6px}
+.mk-castchip{display:flex;align-items:center;gap:4px;padding:3px 4px 3px 3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.mk-castchip.picked{border-color:#e8b93a;box-shadow:0 0 0 1px #e8b93a}
+.mk-castchip.off .mk-ic{opacity:.4;filter:grayscale(1)}
+.mk-castpick{padding:0;border:0;background:none;cursor:pointer;display:flex}
+.mk-castchip input{width:92px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:6px;padding:2px 4px}
+.mk-castchip input:hover,.mk-castchip input:focus{border-color:var(--line);outline:0}
+.mk-eye,.mk-x{width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:13px;line-height:1;cursor:pointer}
+.mk-eye:hover:not(:disabled),.mk-x:hover{background:var(--line);color:var(--ink)}
+.mk-eye:disabled{opacity:.45;cursor:default}
+.mk-castadd{border:1px dashed var(--line-strong,var(--line));border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:0 12px;min-height:40px;cursor:pointer}
+.mk-castadd:hover{border-color:var(--ink)}
+.mk-ic{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover;object-position:top;background:var(--surface-3,#333)}
+.mk-ic.small{width:24px;height:24px;border-radius:6px}
+.mk-ic.none{display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+
+/* lines */
+.mk-right{min-width:0;display:flex;flex-direction:column;gap:8px}
+.mk-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mk-open{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:9px;cursor:pointer;font-size:13px}
+.mk-open small{color:var(--muted)}
+.mk-open.sel{border-style:solid;border-color:#e8b93a;background:color-mix(in srgb,#e8b93a 8%,transparent)}
+.mk-row{position:relative;display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);cursor:pointer;min-width:0}
+.mk-row:hover{border-color:var(--line-strong,var(--ink))}
+.mk-row.lifting{opacity:.4}
+.mk-row.drop-above{box-shadow:0 -2px 0 #e8b93a}
+.mk-row.drop-below{box-shadow:0 2px 0 #e8b93a}
+.mk-grip{flex:none;color:var(--muted);font-size:11px;letter-spacing:-2px;cursor:grab;opacity:.6}
+.mk-num{flex:none;min-width:18px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:right}
+.mk-rowtext{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;font-size:13px;white-space:nowrap;overflow:hidden}
+.mk-rowtext b{flex:none;font-weight:600}
+.mk-rowtext em{flex:none;font-style:normal;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6fa8ff}
+.mk-rowtext > span{overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.mk-marks{flex:none;font-size:12px;color:#e8b93a}
+.mk-rowtools{flex:none;display:none;gap:2px}
+.mk-row:hover .mk-rowtools{display:flex}
+.mk-rowtools button,.mk-tools button{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.mk-rowtools button:hover,.mk-tools button:hover:not(:disabled){background:var(--line)}
+.mk-tools button:disabled{opacity:.3;cursor:default}
+.mk-rowtools svg,.mk-tools svg{width:14px;height:14px}
+.mk-line{border:1px solid #e8b93a;border-radius:10px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px color-mix(in srgb,#e8b93a 35%,transparent)}
+.mk-line.phone{border-left-width:4px}
+.mk-linehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mk-kinds{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mk-kinds button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.mk-kinds button+button{border-left:1px solid var(--line)}
+.mk-kinds button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mk-tools{margin-left:auto;display:flex;gap:1px}
+.mk-who{display:flex;align-items:center;gap:8px;min-width:0}
+.mk-speakers{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;padding:2px}
+.mk-spk{flex:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 2px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.mk-spk .mk-ic{width:24px;height:24px;border-radius:50%}
+.mk-spk[aria-pressed=true]{border-color:#e8b93a;background:color-mix(in srgb,#e8b93a 16%,transparent);font-weight:600}
+.mk-spk.add{padding:0;width:30px;height:30px;justify-content:center;font-size:16px}
+.mk-spk:hover{border-color:var(--ink)}
+.mk-facebtn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 2px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.mk-facebtn:hover:not(:disabled){border-color:var(--ink)}
+.mk-facebtn:disabled{opacity:.4;cursor:default}
+.mk-faceimg{width:34px;height:34px;display:grid;place-items:center;border-radius:7px;background:var(--surface);overflow:hidden;font-size:11px}
+.mk-faceimg img{width:100%;height:100%}
+.mk-toolbar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.mk-toolbar button{min-width:28px;height:26px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.mk-toolbar button:hover{background:var(--line)}
+.mk-sep{width:1px;height:16px;margin:0 3px;background:var(--line)}
+.mk-colourdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:conic-gradient(#ff5a5f,#ffe491,#a6e08f,#7fd1ff,#b9a2ff,#ff5a5f);vertical-align:-2px}
+.mk-tbnote{margin-left:auto;padding-right:4px;font-size:11px;color:var(--muted)}
+.mk-line textarea{font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;resize:vertical;min-height:44px}
+.mk-line textarea:focus{outline:0;border-color:var(--ink)}
+.mk-settings{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.mk-range{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.mk-range input{width:90px;accent-color:#e8b93a}
+.mk-range output{min-width:34px;color:var(--ink)}
+.mk-addrow{display:flex;gap:8px}
+.mk-add{flex:1;border:1px dashed var(--line-strong,var(--line));border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;padding:9px 14px;cursor:pointer}
+.mk-add:hover{border-color:var(--ink)}
+
+/* menus */
+.mk-pop{position:fixed;z-index:20;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface,var(--bg));color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.mk-menu{display:flex;flex-direction:column;min-width:130px}
+.mk-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.mk-menu button:hover{background:var(--line)}
+.mk-menu small{color:var(--muted);font-size:11px}
+.mk-swatches{display:grid;grid-template-columns:repeat(6,26px);gap:5px}
+.mk-swatches button,.mk-custom{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--sw);cursor:pointer;padding:0}
+.mk-custom{position:relative;display:grid;place-items:center;font-size:12px;background:var(--bg)}
+.mk-custom input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mk-facegrid{display:grid;grid-template-columns:repeat(6,58px);gap:4px;max-height:300px;overflow:auto}
+.mk-face{position:relative;width:58px;height:58px;padding:0;border:2px solid transparent;border-radius:8px;background:var(--bg);cursor:pointer;overflow:hidden}
+.mk-face img{display:block;width:100%;height:100%}
+.mk-face small{position:absolute;left:3px;bottom:1px;font-size:9.5px;font-weight:700;color:var(--muted)}
+.mk-face.keep{font-size:12px;color:var(--ink)}
+.mk-face[aria-pressed=true]{border-color:#e8b93a}
+.mk-face:hover{border-color:var(--line-strong,var(--ink))}
+
+/* pickers and the paste dialog */
+.mk-pick{width:min(860px,94vw);height:min(680px,86vh);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);display:none;flex-direction:column}
+.mk-pick[open]{display:flex}
+.mk-pick::backdrop{background:rgba(0,0,0,.5)}
+.mk-paste{height:auto;max-height:86vh}
+.mk-pickhead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.mk-pickhead h3{margin:0;font-size:16px;white-space:nowrap}
+.mk-pickhead .grow{flex:1}
+.mk-pickhead input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.mk-pastebody{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
+.mk-pastebody .meta{margin:0}
+.mk-pastebody textarea{font:inherit;font-size:14px;line-height:1.55;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;resize:vertical}
+.mk-grid{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.mk-grid.cast{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.mk-grid.bg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.mk-tile{display:flex;flex-direction:column;gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;text-align:left;min-width:0}
+.mk-tile:hover:not(:disabled),.mk-tile[aria-pressed=true]{border-color:var(--ink)}
+.mk-tile:disabled{opacity:.35;cursor:default}
+.mk-tile img,.mk-tile .mk-none{width:100%;border-radius:7px;object-fit:cover}
+.mk-grid.cast .mk-tile img,.mk-grid.cast .mk-tile .mk-none{aspect-ratio:1;object-position:top}
+.mk-grid.bg .mk-tile img,.mk-grid.bg .mk-tile .mk-none{aspect-ratio:16/9}
+.mk-tile small{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vn .gc{color:var(--gc)}
+@media (max-width:600px){.rplay{padding:0 9px}.rplay span{display:none}.rline{gap:6px}}
+/* mini stories: the pack's cover card stands at the right of the header, over its blurred photo */
+.st-hero.covered{min-height:clamp(260px,30vw,380px)}
+.st-hero.covered .art.blur{opacity:.8;background-position:center}
+.st-hero .st-cover{position:absolute;z-index:2;right:clamp(16px,6%,72px);top:50%;height:min(88%,340px);width:auto;transform:translateY(-50%) rotate(3deg);filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));pointer-events:none}
+.st-hero.covered .copy{max-width:min(560px,calc(100% - 320px))}
+@media (max-width:700px){.st-hero.covered{flex-direction:column;align-items:stretch}.st-hero .st-cover{position:relative;right:auto;top:auto;transform:rotate(2deg);height:220px;align-self:center;margin:18px 0 0;order:-1}.st-hero.covered .copy{max-width:none}}
+/* Dates (Bond stories & dates): one panel per character: day / night and outfit, the date's two steps, Play date */
+.st-date{flex-basis:100%;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.st-datehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-datehead>b{font-size:14px;margin-right:4px}
+.st-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.st-seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.st-seg button+button{border-left:1px solid var(--line)}
+.st-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.st-tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.st-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:10px 16px}
+@media (max-width:760px){.st-flow{grid-template-columns:1fr}}
+.st-flow>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
+.st-stepn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--star);color:var(--on-star);font-size:12px;font-weight:700}
+.st-flow b{font-size:13.5px}
+.st-flow small{display:block;color:var(--muted);font-size:12px;margin:1px 0 6px}
+.st-vers{display:flex;gap:5px;flex-wrap:wrap}
+.st-vers button{font:inherit;font-size:12px;min-width:30px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.st-vers button:hover{border-color:var(--ink)}
+.st-ends{display:flex;flex-direction:column;gap:6px}
+.st-end{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 10px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.st-end>span{font-weight:600}
+.st-end>i{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+@media (max-width:520px){.st-end{grid-template-columns:1fr auto}.st-end>i{grid-column:1}}
+.st-date .actrow{display:flex;gap:6px;flex-wrap:wrap}
+.st-seg button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.st-soon{color:var(--muted);font-size:12px}
+.st-flow b{display:block;margin-bottom:6px}
